@@ -737,7 +737,7 @@
         }
         return o;
       }
-      var g12=data[0].vote-data[1].vote, g23=data[1].vote-data[2].vote;
+      var g12=Math.max(0,data[0].vote-data[1].vote), g23=Math.max(0,data[1].vote-data[2].vote);
       var hot23=g23>=0&&g23<=Math.max(60,Math.round(data[1].vote*0.02));
       var hot12=g12>=0&&g12<=Math.max(60,Math.round(data[0].vote*0.02));
       function podHTML(d,cls,gapHTML){
