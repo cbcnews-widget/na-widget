@@ -1,5 +1,6 @@
 /* CBC뉴스 · 네티즌 어워즈 위젯 (정적 스크립트 · <script src="https://cbcnews-widget.github.io/na-widget/widget.js"></script> 한 줄)
  * /survey/ 상단 TV + 전광판 + 시상대 + 하단 통합 + 모바일 🧭 시트 — 전체 try/catch 샌드박스 · 개인정보 수집 0 · 외부 서버 전송 0.
+ * v5.6.1 (2026-12-25) 초특급 핫픽스: ① 하얀 네이티브 alert() 원천 차단 — '다음 투표는 … 이후에 가능 / 4시간마다 / 24시간 기준' 문구는 컨텍스트와 무관하게 다크 골드 유리 팝업(실제 날짜·시간 추출) ② already 응답·alert 가로채기 순간 레드 ✓ 내 픽 완료 즉시 잠금 + localStorage 강제 저장 + syncVotedV50() ③ F5 새로고침 후 localStorage 1순위 복원(ans → rank → name 폴백 · 버튼 data-answer 소실 대비) · window.__na561Diag().
  * v5.6 (2026-12-25): ① ● LIVE 전광판 3행·팬레터 미니 유리 알림 반복 도배 자동 차단(정규화 동일/유사 텍스트 · 동일 작성자 · 짧은 동일 스타명 반복) ② 어르신 친화 쉬운 문구 — 팬 등급 → 응원 N단계/최고의 팬!, 자랑 복사 버튼 → 카톡·팬카페 자랑 ③ bbs_11·bbs_12 다크 골드 VIP 통일 개편(알약 탭·다크 글래스 목록·🧭 도킹·공식 사진 자동 매칭 VIP 배너·무음 1회성 황금 축포·원탭 축하/기대 버튼).
  * v5.5 (2026-12-25): ① 팬레터 전송 성공 순간 골드벨·황금 하트·별풍선·컨페티 + 내 응원글 미니 유리 알림(욕설 120% 필터 통과 · 1회성) ② 투표 완료 감동 문구 '여러분의 마음이 [스타]님께 바로 전달됐습니다! 다음 투표는 HH시 MM분입니다.' ③ 모바일 네이티브 select 가수부문 순서 고정(선택값 보존) ④ [007] 토큰 만료 → '로그인이 풀렸습니다' 다크 골드 유리 팝업(투표 완료 오인·잠금 금지) ⑤ 모바일 #back-to-top(^) 투표 버튼 가림 시 자동 숨김 ⑥ na531FixNames 한국어 복원 호이스팅·코드판별 보강.
  * v5.3.2 (2026-12-25): 가수부문 순서 · 모바일 로고 확대 · 0.001초 다크 커튼 · 경량화 · 새로고침 잠금 복원 · 다크 골드 유리 투표 팝업.
@@ -1753,33 +1754,59 @@
     try{
       var srv='', k;
       for(k in map){ if(Object.prototype.hasOwnProperty.call(map,k)&&map[k]&&map[k].voted){ srv=k; break; } }
-      var rec=null;
+      var rec=null, code='';
       try{
-        var code=na52CurCode();
+        code=String(na52CurCode()||'').toUpperCase();
         if(code){
           var r=na53Store()[code];
-          if(r&&(r.ans||r.n)){ var t=parseInt(r.t,10)||0; if(t&&Date.now()-t<=NA53_COOL){ rec=r; } }
+          if(r&&(r.ans||r.n||r.name)){ var t=parseInt(r.t,10)||0; if(t&&Date.now()-t<=NA53_COOL){ rec=r; } }
         }
       }catch(e1){}
+      var last=null;
+      try{ last=na561LastGet(); if(last){ var lt=parseInt(last.t,10)||0; if(!(lt&&Date.now()-lt<=NA53_COOL)){ last=null; } } }catch(eL){}
       var hasBtn=function(ans){
-        try{ var bs=document.querySelectorAll('#p5-root button[data-answer]'); for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute('data-answer')===String(ans)){return true;} } }catch(e2){}
+        try{ var bs=document.querySelectorAll('#p5-root button[data-answer]'); for(var i=0;i<bs.length;i++){ if(String(bs[i].getAttribute('data-answer'))===String(ans)){return true;} } }catch(e2){}
         return false;
       };
-      var byRank=function(n){
+      var btnOfRank=function(n){
         try{
           var cs=document.querySelectorAll('#p5-root [data-rank]');
-          for(var i=0;i<cs.length;i++){ if(String(cs[i].getAttribute('data-rank'))===String(n)){ var b=cs[i].querySelector('button[data-answer]'); if(b){ return String(b.getAttribute('data-answer')||''); } } }
+          for(var i=0;i<cs.length;i++){
+            if(String(cs[i].getAttribute('data-rank'))===String(n)){
+              var b=cs[i].querySelector('button[data-answer], button.p5-cta, button.p5-vote');
+              if(b){ return b; }
+            }
+          }
         }catch(e2){}
-        return '';
+        return null;
+      };
+      var ansOfBtn=function(b){ try{ return b?String(b.getAttribute('data-answer')||''):''; }catch(e){ return ''; } };
+      var ansOfName=function(nm){
+        try{
+          var cs=document.querySelectorAll('#p5-root [data-rank]');
+          for(var i=0;i<cs.length;i++){
+            var ne=cs[i].querySelector('.p5-name, .p5-cnm b');
+            var tx=ne?String(ne.textContent||'').replace(/\s+/g,' ').trim():'';
+            if(tx&&tx===String(nm)){ var b=cs[i].querySelector('button[data-answer], button.p5-cta, button.p5-vote'); if(b){ return {ans:ansOfBtn(b), rank:(parseInt(cs[i].getAttribute('data-rank'),10)||0)}; } }
+          }
+        }catch(e2){}
+        return null;
       };
       if(rec){
-        if(rec.ans&&hasBtn(rec.ans)){ return {on:true, ans:String(rec.ans), src:'ls'}; }
-        var ra=rec.n?byRank(rec.n):'';
-        if(ra){ return {on:true, ans:ra, src:'ls-rank'}; }
+        var recAns=String(rec.ans||''), recN=parseInt(rec.n,10)||0, recNm=String(rec.name||'').replace(/\s+/g,' ').trim();
+        if(recAns&&hasBtn(recAns)){ return {on:true, ans:recAns, rank:recN, name:recNm, src:'ls'}; }
+        if(recN){ var rb=btnOfRank(recN); if(rb){ return {on:true, ans:(ansOfBtn(rb)||recAns), rank:recN, name:recNm, src:'ls-rank'}; } }
+        if(recNm){ var nb=ansOfName(recNm); if(nb){ return {on:true, ans:(nb.ans||recAns), rank:(nb.rank||recN), name:recNm, src:'ls-name'}; } }
+        return {on:true, ans:recAns, rank:recN, name:recNm, src:'ls-raw'};
       }
-      if(srv){ return {on:true, ans:String(srv), src:'srv'}; }
-      return {on:false, ans:''};
-    }catch(e){ return {on:false, ans:''}; }
+      if(last){
+        var la=String(last.ans||''), ln=parseInt(last.n,10)||0, lnm=String(last.name||'').replace(/\s+/g,' ').trim();
+        if(la&&hasBtn(la)){ return {on:true, ans:la, rank:ln, name:lnm, src:'ls-last'}; }
+        if(lnm&&code&&String(last.code||'').toUpperCase()===code){ var nb2=ansOfName(lnm); if(nb2){ return {on:true, ans:(nb2.ans||la), rank:(nb2.rank||ln), name:lnm, src:'ls-last-name'}; } }
+      }
+      if(srv){ return {on:true, ans:String(srv), rank:0, name:'', src:'srv'}; }
+      return {on:false, ans:'', rank:0, name:''};
+    }catch(e){ return {on:false, ans:'', rank:0, name:''}; }
   }
 
   /* ---- ② syncVotedV50 재정의(빌더가 원본 함수 대체) — 전체 잠금·내 픽 골드·참여 완료 그레이 ---- */
@@ -1800,13 +1827,27 @@
       var prev=window.__na50VotedState||{init:false,ans:{}};
       var nextAns={};
       var lk=na53LockOf(map);
-      try{ if(lk&&lk.on){ na531PickEnsure(lk.ans); } }catch(e531p){}
+      try{
+        if(lk&&lk.on){
+          var f561=String(lk.ans||'');
+          if(!f561&&lk.rank){
+            try{ var fc=document.querySelectorAll('#p5-root [data-rank]'); for(var fi=0;fi<fc.length;fi++){ if(String(fc[fi].getAttribute('data-rank'))===String(lk.rank)){ var fb=fc[fi].querySelector('button[data-answer]'); if(fb){ f561=String(fb.getAttribute('data-answer')||''); } break; } } }catch(e561r){}
+          }
+          if(f561){ na561ForcePick(f561); }
+        }
+      }catch(e531p){}
       for(i=0;i<btns.length;i++){
         var c=btns[i],an=c.getAttribute('data-answer'),m=map[an]||{voted:false,disabled:false};
         nextAns[an]=m.voted;
         var isCta=c.classList.contains('p5-cta');
+        var mine561=false;
         if(lk.on){
-          if(an===lk.ans){
+          if(lk.ans && String(an)===String(lk.ans)){ mine561=true; }
+          else if(lk.rank && (function(){ try{ var cc=c.closest?c.closest('[data-rank]'):null; return !!cc&&(parseInt(cc.getAttribute('data-rank'),10)||0)===lk.rank; }catch(e561c){ return false; } })() && !(an && lk.ans && String(an)!==String(lk.ans))){ mine561=true; }
+          else if(lk.name && (function(){ try{ var cc2=c.closest?c.closest('[data-rank]'):null; var ne=cc2?cc2.querySelector('.p5-name, .p5-cnm b'):null; var tx=ne?String(ne.textContent||'').replace(/\s+/g,' ').trim():''; return !!tx&&tx===String(lk.name); }catch(e561n){ return false; } })() && !(an && lk.ans && String(an)!==String(lk.ans))){ mine561=true; }
+        }
+        if(lk.on){
+          if(mine561){
             if(!c.classList.contains('is-mypick')||c.getAttribute('data-na53-lock')!=='mypick'){
               c.classList.remove('is-voted','is-done'); c.classList.add('is-mypick');
               c.setAttribute('aria-pressed','true'); c.setAttribute('data-na53-lock','mypick');
@@ -2291,11 +2332,11 @@
         if(d&&typeof d==='object'){ ans=String(d.answer||''); }
         else if(typeof d==='string'){ var mm=d.match(/(?:^|&)answer=([^&]+)/); if(mm){ ans=decodeURIComponent(mm[1]); } }
       }catch(e0){}
+      if(!ans){ try{ ans=String(window.__na55VoteAns||''); }catch(e00){} }
       if(!ans){ return; }
       var btn=null, bs=document.querySelectorAll('#rank-list .list-item button[data-answer]'), i;
       for(i=0;i<bs.length;i++){ if(String(bs[i].getAttribute('data-answer'))===ans){ btn=bs[i]; break; } }
-      if(!btn){ return; }
-      var ok=false, already=false;
+      var ok=false, already=false, msg561='';
       if(kind==='error'){
         if(na55IsTokenMsg(errText)){ window.__na532Alerted=1; try{ na55TokenPop(); }catch(eT){} return; }
         ok=true;
@@ -2305,12 +2346,13 @@
           var r=(data&&data.result!==undefined)?data.result:(data&&data['result']);
           ok=(r===true||r===1||String(r).toLowerCase()==='true'||String(r)==='1');
           var msg=String((data&&(data.msg||data['message']))||'');
-          if(!ok && /이미|중복|4\s*시간/.test(msg)){ already=true; }
+          msg561=msg;
+          if(!ok && NA561_ALREADY.test(msg)){ already=true; }
           if(na55IsTokenMsg(msg)){ window.__na532Alerted=1; try{ na55TokenPop(); }catch(eT){} return; }
         }catch(e1){}
       }
       if(!ok&&!already){ return; }
-      if(!/(^|\s)vote-btn_ok(\s|$)/.test(String(btn.className||''))){
+      if(btn && !/(^|\s)vote-btn_ok(\s|$)/.test(String(btn.className||''))){
         try{
           btn.classList.remove('vote-btn');
           btn.classList.add('vote-btn_ok');
@@ -2320,9 +2362,21 @@
           }
         }catch(e2){}
       }
-      na531PickEnsure(ans);
+      try{ na561ForcePick(ans); }catch(e561f){}
       try{ syncVotedV50(); }catch(e3){}
+      try{ setTimeout(function(){ try{ syncVotedV50(); }catch(e3b){} }, 90); }catch(e3c){}
+      try{ setTimeout(function(){ try{ syncVotedV50(); }catch(e3d){} }, 600); }catch(e3e){}
       try{ if(ok&&!window.__na532Alerted){ na532VotePop({kind:'ok'}); } }catch(eP){}
+      try{
+        if(already && !ok && !window.__na532Alerted){
+          var w561=na561WhenOf(msg561), n561=na561NoteOf(msg561);
+          var lf561=na532FmtLeft(na532LeftMs())||'4시간';
+          var op561={kind:'again', leftTxt:lf561};
+          if(w561){ op561.when=w561; }
+          if(n561){ op561.note=n561; }
+          na532VotePop(op561);
+        }
+      }catch(eP2){}
     }catch(e){}
   }
   function na531AjaxHook(){
@@ -2523,7 +2577,13 @@
         var nm55b=na55PickName();
         var nx55b=na55NextVoteTxt('again', o.left||na532LeftMs());
         if(tt){ tt.textContent='이미 투표하셨습니다!'; }
-        if(ss){ ss.innerHTML='<b class="na55-vp-next">'+(leftTxt||'4시간')+' 뒤에 다시 응원할 수 있어요.</b>'+(nm55b?('<span class="na55-vp-left">'+String(nm55b).replace(/</g,'&lt;')+'님께는 마음이 이미 전달됐어요 · 다음 투표는 '+nx55b+'</span>'):('<span class="na55-vp-left">다음 투표는 '+nx55b+'</span>')); }
+        if(ss){
+          if(o.when){
+            ss.innerHTML='<b class="na55-vp-next">다음 투표는 '+String(o.when).replace(/</g,'&lt;')+' 이후에 가능합니다.</b>'+(o.note?('<span class="na55-vp-left">('+String(o.note).replace(/</g,'&lt;')+')</span>'):'')+'<span class="na55-vp-left">⏰ '+(leftTxt||'4시간')+' 뒤에 다시 응원할 수 있어요.</span>';
+          }else{
+            ss.innerHTML='<b class="na55-vp-next">'+(leftTxt||'4시간')+' 뒤에 다시 응원할 수 있어요.</b>'+(nm55b?('<span class="na55-vp-left">'+String(nm55b).replace(/</g,'&lt;')+'님께는 마음이 이미 전달됐어요 · 다음 투표는 '+nx55b+'</span>'):('<span class="na55-vp-left">다음 투표는 '+nx55b+'</span>'));
+          }
+        }
       }
       box.setAttribute('data-kind', kind);
       box.setAttribute('aria-hidden','false');
@@ -2540,20 +2600,26 @@
       window.__na532Alert=orig;
       window.alert=function(msg){
         try{
-          if(window.__na532VoteCtx){
-            var t=String(msg==null?'':msg);
+          var t=String(msg==null?'':msg);
+          var hard=NA561_HARD.test(t);
+          if(window.__na532VoteCtx || hard){
             if(na55IsTokenMsg(t) || (window.__na55ErrTok && /투표\s*하?였|투표\s*완료/.test(t))){
               window.__na532Alerted=1;
               try{ na55TokenPop(); }catch(eT){}
               return;
             }
-            if(/투표\s*하?였|투표\s*완료|이미|중복|4\s*시간/.test(t)){
-              var isAlready=/이미|중복|4\s*시간/.test(t);
+            if(hard || /투표\s*하?였|투표\s*완료|이미|중복|4\s*시간/.test(t)){
+              var isAlready=NA561_ALREADY.test(t);
               if(isAlready){
                 var lm=t.match(/\d+\s*시간(?:\s*\d+\s*분)?/);
                 var lft=na532FmtLeft(na532LeftMs());
                 if(!lft&&lm){ lft=lm[0]; }
-                na532VotePop({kind:'again', leftTxt:lft||'4시간'});
+                var when561=na561WhenOf(t), note561=na561NoteOf(t);
+                try{ na561LockFromAlert(); }catch(eL){}
+                var op561={kind:'again', leftTxt:(lft||'4시간')};
+                if(when561){ op561.when=when561; }
+                if(note561){ op561.note=note561; }
+                na532VotePop(op561);
               }else{
                 na532VotePop({kind:'ok'});
               }
@@ -3252,7 +3318,121 @@
       grade:function(n){ try{ return na52Grade(n); }catch(e){ return null; } }, starCount:(function(){ var n=0; for(var z in NA56_STAR){ if(Object.prototype.hasOwnProperty.call(NA56_STAR,z)){ n++; } } return n; })() };
   }catch(eX){}
 
-  function boot(){try{ if(window.__na532){ window.__na532.boot0=Math.round((window.performance&&performance.now)?performance.now():0); } }catch(e){} try{na532SingerOrder();}catch(e){} try{na55SelectOrder();}catch(e){} try{put();}catch(e){} try{buildNq();}catch(e){} try{logoV47();}catch(e){} try{botV48();}catch(e){} try{cdV49();}catch(e){} try{podV49();}catch(e){} try{expandAllV50();}catch(e){} try{shareV50();}catch(e){} try{initVotedV50();}catch(e){} try{plateV51();}catch(e){} try{sideV52();}catch(e){} try{pillKillV52();}catch(e){} try{plateV52();}catch(e){} try{gameV52();}catch(e){} try{shareMoveV52();}catch(e){} try{hotV52();}catch(e){} try{plateV53();}catch(e){} try{sideAccV531();}catch(e){} try{hookV53();}catch(e){} try{na531AjaxHook();}catch(e){} try{na532AlertHook();}catch(e){} try{footerV53();}catch(e){} try{noteV53();}catch(e){} try{fabV53();}catch(e){} try{na55FanHook();}catch(e){} try{na55FanArrive();}catch(e){} try{na55B2tGuard();}catch(e){} try{syncVotedV50();}catch(e){} try{na532Done();}catch(e){} try{na56BbsInit();}catch(e){}}
+  /* ===== v5.6.1 (2026-12-25) 초특급 핫픽스 — ① 하얀 alert() 원천 차단 ② already 즉시 레드 잠금+저장 ③ F5 localStorage 100% 복원 =====
+   * ① NA561_HARD: '다음 투표는 … 이후에 가능 / 4시간마다 / 24시간 기준' 문구는 __na532VoteCtx 여부와 무관하게 항상 다크 골드 유리 팝업으로 가로챈다(날짜·시간·괄호 안내 추출).
+   * ② already 응답·alert 가로채기 순간 na561ForcePick(ans) → na53_pick_v1[code] + na561_pick_last_v1 강제 저장 → syncVotedV50 즉시 레드 ✓ 내 픽 완료.
+   * ③ F5 새로고침 후 na53LockOf 는 localStorage 를 1순위로 복원(ans → rank → name 폴백 · 버튼 data-answer 가 비어도 rank 로 잠금).
+   * ④ window.__na561Diag() — 현재 부문코드·저장값·na53LockOf 결과 1줄 진단. */
+  var NA561_LAST_LS='na561_pick_last_v1';
+  var NA561_HARD=/이후에\s*가능|다음\s*투표는|4\s*시간\s*마다|24\s*시간\s*기준/;
+  var NA561_ALREADY=/이미|중복|4\s*시간|이후에\s*가능|다음\s*투표는/;
+  function na561LastGet(){
+    try{ var raw=localStorage.getItem(NA561_LAST_LS); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ return o; } } }catch(e){}
+    return null;
+  }
+  function na561LastSet(code, ans, n, nm){
+    try{ localStorage.setItem(NA561_LAST_LS, JSON.stringify({code:String(code||''), ans:String(ans||''), n:parseInt(n,10)||0, name:String(nm||''), t:Date.now()})); }catch(e){}
+  }
+  function na561WhenOf(t){
+    try{
+      var s=String(t==null?'':t);
+      var m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일[^\d]{0,10}(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/);
+      if(m){ return parseInt(m[1],10)+'월 '+parseInt(m[2],10)+'일 '+parseInt(m[3],10)+'시'+(m[4]!==undefined?(' '+parseInt(m[4],10)+'분'):''); }
+      var m2=s.match(/(\d{1,2})\s*시\s*(\d{1,2})\s*분/);
+      if(m2){ var d=new Date(Date.now()+9*3600000); return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+parseInt(m2[1],10)+'시 '+parseInt(m2[2],10)+'분'; }
+    }catch(e){}
+    return '';
+  }
+  function na561NoteOf(t){
+    try{
+      var s=String(t==null?'':t);
+      var m=s.match(/\(\s*([^()\n]*(?:4\s*시간|24\s*시간)[^()\n]*?)\s*\)/);
+      if(m){ return m[1].replace(/\s+/g,' ').trim(); }
+    }catch(e){}
+    return '';
+  }
+  function na561BtnOfAns(ans){
+    try{
+      var bs=document.querySelectorAll('#p5-root button[data-answer]');
+      for(var i=0;i<bs.length;i++){ if(String(bs[i].getAttribute('data-answer'))===String(ans)){ return bs[i]; } }
+    }catch(e){}
+    return null;
+  }
+  function na561CardOf(b){ try{ return b&&b.closest?b.closest('[data-rank]'):null; }catch(e){ return null; } }
+  function na561NameOfCard(card){
+    try{ var el=card?card.querySelector('.p5-name, .p5-cnm b'):null; return el?String(el.textContent||'').replace(/\s+/g,' ').trim():''; }catch(e){ return ''; }
+  }
+  /* ② already/ok 공통 — ans 기준 레드 잠금 + localStorage 강제 저장(ans·n·name·t) */
+  function na561ForcePick(ans){
+    try{
+      ans=String(ans==null?'':ans);
+      if(!ans){ return false; }
+      var code=''; try{ code=String(na52CurCode()||'').toUpperCase(); }catch(e0){}
+      var st={}; try{ st=na53Store(); }catch(e1){}
+      var cb=na561BtnOfAns(ans);
+      var card=na561CardOf(cb);
+      var nm=na561NameOfCard(card);
+      var n=card?(parseInt(card.getAttribute('data-rank'),10)||0):0;
+      if(!nm){ try{ nm=na55NameFromDomByAns(ans); }catch(e2){} }
+      var old=(code&&st[code])?st[code]:null;
+      var o=old||{};
+      if(!n){ n=parseInt(o.n,10)||0; }
+      if(!nm){ nm=String(o.name||''); }
+      var keepT=0;
+      if(old && String(old.ans)===ans){ keepT=parseInt(old.t,10)||0; }
+      var t=(keepT&&Date.now()-keepT<=NA53_COOL)?keepT:Date.now();
+      if(!code){ try{ code=String((na561LastGet()||{}).code||''); }catch(e3){} }
+      if(code){
+        st[code]={n:n, ans:ans, name:nm, t:t};
+        try{ localStorage.setItem(NA53_PICK_LS, JSON.stringify(st)); }catch(e4){}
+        try{ na561LastSet(code, ans, n, nm); }catch(e5){}
+      }else{
+        try{ na561LastSet('', ans, n, nm); }catch(e6){}
+      }
+      try{ window.__na561Pick={code:code, ans:ans, n:n, name:nm, t:t, at:Date.now()}; }catch(e7){}
+      return true;
+    }catch(e){ return false; }
+  }
+  /* ② alert() 가로채기 시점 안전망 — 직전 클릭한 data-answer(__na55VoteAns) 기준으로 즉시 잠금·저장·동기화 */
+  function na561LockFromAlert(){
+    try{
+      var ans='';
+      try{ ans=String(window.__na55VoteAns||''); }catch(e0){}
+      if(!ans){ try{ ans=String((window.__na56VoteClick||{}).ans||''); }catch(e1){} }
+      if(!ans){
+        try{ var lb=document.querySelector('#p5-root .p5-cta:not(.is-mypick):not(.is-done):not(.is-voted)'); if(lb){ ans=String(lb.getAttribute('data-answer')||''); } }catch(e2){}
+      }
+      if(!ans){ return false; }
+      try{ na561ForcePick(ans); }catch(e3){}
+      try{ syncVotedV50(); }catch(e4){}
+      try{ setTimeout(function(){ try{ syncVotedV50(); }catch(e5){} }, 120); }catch(e6){}
+      return true;
+    }catch(e){ return false; }
+  }
+  function na561Diag(){
+    var out={ver:'v5.6.1', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
+    try{ out.code=String(na52CurCode()||''); }catch(e){}
+    try{ out.ls=localStorage.getItem(NA53_PICK_LS); }catch(e){}
+    try{ var l=na561LastGet(); out.last=l?JSON.stringify(l):null; }catch(e){}
+    try{
+      var map={}, rl=document.getElementById('rank-list');
+      if(rl){
+        var ns=rl.querySelectorAll('.list-item [data-answer]');
+        for(var i=0;i<ns.length;i++){
+          var a=ns[i].getAttribute('data-answer'); if(!a){ continue; }
+          var v=isVotedEl(ns[i]);
+          var d=!!(ns[i].disabled===true||(ns[i].getAttribute&&ns[i].getAttribute('disabled')!==null));
+          if(!map[a]){ map[a]={voted:v,disabled:d}; } else { if(v){map[a].voted=true;} if(d){map[a].disabled=true;} }
+        }
+      }
+      out.lock=na53LockOf(map);
+    }catch(e){}
+    try{ out.mypick=document.querySelectorAll('#p5-root .is-mypick').length; out.done=document.querySelectorAll('#p5-root .is-done').length; out.p5btns=document.querySelectorAll('#p5-root button[data-answer]').length; }catch(e){}
+    return out;
+  }
+  try{ window.__na561Diag=na561Diag; window.__na561ForcePick=na561ForcePick; window.__na561WhenOf=na561WhenOf; }catch(e561x){}
+
+  function boot(){try{ if(window.__na532){ window.__na532.boot0=Math.round((window.performance&&performance.now)?performance.now():0); } }catch(e){} try{na532SingerOrder();}catch(e){} try{na55SelectOrder();}catch(e){} try{put();}catch(e){} try{buildNq();}catch(e){} try{logoV47();}catch(e){} try{botV48();}catch(e){} try{cdV49();}catch(e){} try{podV49();}catch(e){} try{expandAllV50();}catch(e){} try{shareV50();}catch(e){} try{initVotedV50();}catch(e){} try{plateV51();}catch(e){} try{sideV52();}catch(e){} try{pillKillV52();}catch(e){} try{plateV52();}catch(e){} try{gameV52();}catch(e){} try{shareMoveV52();}catch(e){} try{hotV52();}catch(e){} try{plateV53();}catch(e){} try{sideAccV531();}catch(e){} try{hookV53();}catch(e){} try{na531AjaxHook();}catch(e){} try{na532AlertHook();}catch(e){} try{footerV53();}catch(e){} try{noteV53();}catch(e){} try{fabV53();}catch(e){} try{na55FanHook();}catch(e){} try{na55FanArrive();}catch(e){} try{na55B2tGuard();}catch(e){} try{syncVotedV50();}catch(e){} try{na532Done();}catch(e){} try{na56BbsInit();}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},260);}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},900);}catch(e){}}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}
   else{boot();}
 }catch(err){}})();
