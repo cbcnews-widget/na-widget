@@ -1,5 +1,6 @@
 /* CBC뉴스 · 네티즌 어워즈 위젯 (정적 스크립트 · <script src="https://cbcnews-widget.github.io/na-widget/widget.js"></script> 한 줄)
  * /survey/ 상단 TV + 전광판 + 시상대 + 하단 통합 + 모바일 🧭 시트 — 전체 try/catch 샌드박스 · 개인정보 수집 0 · 외부 서버 전송 0.
+ * v5.8.3 (2026-12-25) 하단 CBC 3채널 화보 1번 칸(단박 CBC) 스타 매거진 EP.01 우선 고정: 로테이션 없이 항상 1번 칸 · T4Wq-xSvbvg (https://youtu.be/T4Wq-xSvbvg · maxresdefault → hqdefault) · 2번(월드 CBC)·3번(CGN)만 매 시 정각 로테이션 유지 · target="_blank" rel="noopener" · 재생 버튼 0 화보 스타일 유지 (NA58_YT_PIN).
  * v5.8.2 (2026-12-25) 모바일 맨 위 🧭 부문 이동 FAB 숨김: ≤640px 전용 · scrollY < 260 이면 #na52-fab(도킹 알약 .na56-docked 제외) opacity 0 · visibility hidden · pointer-events none · translateY 12px (전환 0.2s ease) · 260 이상 내려가면 즉시 표시 · 안내문(.notice)과 실제로 겹치는 구간도 함께 숨김 · PC(≥641px)·태블릿·다른 기능 100% 무변경 (CSS582 + na582).
  * v5.8.1 (2026-12-25) 모바일 위계 확대 · 안내문 2줄 · 토스트 하단 이동: ① 안내문 2줄 정리('실시간 진행은 앱에서 바로 확인할 수 있습니다.' 삭제 · 1줄 매월 1일~말일 · 2줄 투표는 60초 이내 집계 반영 · PC 14.5px/모바일 15px) ② 모바일(≤640) 타이틀 [진행중] 부문명 +38~40% (26.12 ◆ ● LIVE 줄 유지) ③ 모바일(≤640) 3칸 카운터 +20% · 칸 사이 간격 확대 (390/360/320 줄바꿈·잘림 0) ④ 모바일(≤640) '방금 응원 도착!' 미니 알림 → 화면 하단 슬림 카드 (상단 26.12 가림 0px · 부문이동 FAB·#back-to-top 안 겹침) (CSS581 + na581 · PC 100% 유지).
  * v5.8 (2026-12-25) 마무리 5종: ① 헤더 오픈형(v5.6.3 판때기 바깥 금선 border·라운드·그림자 제거) ② 12월 투표 = 24개 활성 부문 당월 후보 득표 합산(5분 localStorage 캐시 · v5.6.3 부문별누적 합산 오류 수리) ③ 공지사항(bbs_11) 알약 정렬(PC 1줄 · 모바일 4×3 그리드) ④ 생일방·공연방 VIP 배너 오른쪽(날짜 엠블럼 · D-XX/TODAY!/진행중 · 투표하러 가기 → · 후보 외 스타 정품 원형 엠블럼) ⑤ 하단 유튜브 3채널 화보 3장(단박 CBC·월드 CBC·CGN · 재생 버튼 0 · 1시간 정각 로테이션 · API 0 · CSS58 + na58).
@@ -3422,7 +3423,7 @@
     }catch(e){ return false; }
   }
   function na561Diag(){
-    var out={ver:'v5.8.2', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
+    var out={ver:'v5.8.3', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
     try{ out.code=String(na52CurCode()||''); }catch(e){}
     try{ out.ls=localStorage.getItem(NA53_PICK_LS); }catch(e){}
     try{ var l=na561LastGet(); out.last=l?JSON.stringify(l):null; }catch(e){}
@@ -3735,8 +3736,11 @@
 
   /* ---------- ⑤ 하단 유튜브 3채널 화보 3장 ---------- */
   function na58YtHour(){ try{ return Math.floor((Date.now()+9*3600000)/3600000); }catch(e){ return 0; } }
+  /* v5.8.3 (2026-12-25) 하단 화보 1번 칸(단박 CBC) 우선 고정 — 스타 매거진 EP.01. 2·3번(월드 CBC·CGN)은 기존 매 시 정각 로테이션 유지 */
+  var NA58_YT_PIN={danbake:{id:'T4Wq-xSvbvg',title:'12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01',url:'https://youtu.be/T4Wq-xSvbvg'}};
   function na58YtPick(ch, hour){
     try{
+      if(NA58_YT_PIN[ch]){ return NA58_YT_PIN[ch]; }
       var it=(NA58_YT[ch]&&NA58_YT[ch].items)||[];
       if(!it.length){ return null; }
       var i=((hour%it.length)+it.length)%it.length;
@@ -3748,7 +3752,7 @@
       var c=NA58_YT[ch]; var v=na58YtPick(ch,hour);
       if(!c||!v){ return ''; }
       var id=encodeURIComponent(v.id);
-      var href='https://www.youtube.com/watch?v='+id;
+      var href=v.url?v.url:('https://www.youtube.com/watch?v='+id);
       var thumb='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
       var fb='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
       return '<a class="ny-card" href="'+href+'" target="_blank" rel="noopener" data-na58ch="'+ch+'" data-na58id="'+na58Esc(v.id)+'">'+
@@ -3822,12 +3826,12 @@
       var el=document.getElementById('na563-month');
       var yt=document.getElementById('na58-yt');
       var cards=yt?yt.querySelectorAll('.ny-card').length:0;
-      return {ver:'v5.8.2', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
+      return {ver:'v5.8.3', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
         plate:!!plate, plateBorder:pcs?(pcs.borderTopWidth+' '+pcs.borderTopColor):null, plateRadius:pcs?pcs.borderRadius:null,
         plateShadow:pcs?pcs.boxShadow:null, plateBg:pcs?pcs.backgroundColor:null,
         yt:!!yt, ytCards:cards, ytHour:yt?yt.getAttribute('data-h'):null, ytData:window.__na58Yt||null,
         vip:window.__na58Vip||null};
-    }catch(e){ return {ver:'v5.8.2'}; }
+    }catch(e){ return {ver:'v5.8.3'}; }
   };
 
   /* ===== v5.8.1 (2026-12-25) 모바일 위계 확대 · 안내문 2줄 · 토스트 하단 이동 =====
@@ -3836,7 +3840,7 @@
         2줄: (투표는 60초 이내 집계 반영)
      ② CSS581 — 모바일(≤640) 타이틀 +38~40% · 3칸 카운터 +20% & 간격 · 토스트 하단 슬림 카드
      ③ na53NotePlace(≤640) — 화면 하단 슬림 카드 (부문이동 FAB 86+34 위 · 고정광고 회피) → 상단 26.12 가림 0px */
-  var NA581_ST={notice:false, ver:'v5.8.2'};
+  var NA581_ST={notice:false, ver:'v5.8.3'};
 
   function na581Notice(){
     try{
@@ -3862,12 +3866,12 @@
       var nr=null, nb=null;
       if(note){ var r=note.getBoundingClientRect(); nr=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]; nb=getComputedStyle(note).bottom; }
       var ncs=nt?getComputedStyle(nt):null;
-      return {ver:'v5.8.2', noticeMarked: nt?nt.getAttribute('data-na581'):null,
+      return {ver:'v5.8.3', noticeMarked: nt?nt.getAttribute('data-na581'):null,
         noticeText: nt?(nt.innerText||'').replace(/\s+/g,' ').trim():null,
         noticeLines: (nt&&ncs)?Math.round((nt.getBoundingClientRect().height-parseFloat(ncs.paddingTop))/parseFloat(ncs.lineHeight)):null,
         noticeFs: ncs?ncs.fontSize:null,
         noteShown: note?note.classList.contains('is-show'):false, noteRect:nr, noteBottom:nb};
-    }catch(e){ return {ver:'v5.8.2'}; }
+    }catch(e){ return {ver:'v5.8.3'}; }
   };
 
   /* ===== v5.8.2 (2026-12-25) 모바일 맨 위 🧭 부문 이동 FAB 숨김 =====
@@ -3945,10 +3949,10 @@
     try{
       var fab=document.getElementById('na52-fab');
       var fcs=fab?getComputedStyle(fab):null;
-      return {ver:'v5.8.2', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
+      return {ver:'v5.8.3', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
         bodyTop:document.body.classList.contains('na582-fabtop'),
         fab: fab?{disp:fcs.display, op:fcs.opacity, vis:fcs.visibility, pe:fcs.pointerEvents, tr:fcs.transform, docked:fab.classList.contains('na56-docked')}:null};
-    }catch(e){ return {ver:'v5.8.2'}; }
+    }catch(e){ return {ver:'v5.8.3'}; }
   };
 
   function boot(){try{ if(window.__na532){ window.__na532.boot0=Math.round((window.performance&&performance.now)?performance.now():0); } }catch(e){} try{na532SingerOrder();}catch(e){} try{na55SelectOrder();}catch(e){} try{put();}catch(e){} try{buildNq();}catch(e){} try{logoV47();}catch(e){} try{botV48();}catch(e){} try{cdV49();}catch(e){} try{podV49();}catch(e){} try{expandAllV50();}catch(e){} try{shareV50();}catch(e){} try{initVotedV50();}catch(e){} try{plateV51();}catch(e){} try{sideV52();}catch(e){} try{pillKillV52();}catch(e){} try{plateV52();}catch(e){} try{gameV52();}catch(e){} try{shareMoveV52();}catch(e){} try{hotV52();}catch(e){} try{plateV53();}catch(e){} try{sideAccV531();}catch(e){} try{hookV53();}catch(e){} try{na531AjaxHook();}catch(e){} try{na532AlertHook();}catch(e){} try{footerV53();}catch(e){} try{noteV53();}catch(e){} try{fabV53();}catch(e){} try{na55FanHook();}catch(e){} try{na55FanArrive();}catch(e){} try{na55B2tGuard();}catch(e){} try{syncVotedV50();}catch(e){} try{na532Done();}catch(e){} try{na58Pre();}catch(e){} try{na563Head();}catch(e){} try{na56BbsInit();}catch(e){} try{na58After();}catch(e){} try{na581After();}catch(e){} try{na582After();}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},260);}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},900);}catch(e){}}
