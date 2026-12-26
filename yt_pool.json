@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T15:34:35Z",
- "generated_kst": "2026-12-27 00:34 KST",
+ "generated_at": "2026-12-26T16:36:33Z",
+ "generated_kst": "2026-12-27 01:36 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "ihzGEJX10oU",
+    "title": "Jaguar vs Caiman: The Underwater Ambush Predator of the Pantanal (4K)",
+    "at": "2026-12-26T16:30:10Z"
+   },
+   {
     "id": "z80_MDEpwnQ",
     "title": "Inside a Marine Courtroom: The Mock Trial at Camp Lejeune That Trains Trial Counsel",
     "at": "2026-12-26T15:30:36Z"
@@ -126,11 +131,6 @@
     "id": "M32nHKRZcng",
     "title": "He Tried to Hide in a Chimney — Then Needed the Cops to Pull Him Out",
     "at": "2026-12-24T14:45:12Z"
-   },
-   {
-    "id": "UMtIYph6FIQ",
-    "title": "Only One Watch Survived NASA's 11 Tests — Then It Went to the Moon (4K)",
-    "at": "2026-12-24T13:00:06Z"
    }
   ]
  },
