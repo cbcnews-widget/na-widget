@@ -1,5 +1,6 @@
 /* CBC뉴스 · 네티즌 어워즈 위젯 (정적 스크립트 · <script src="https://cbcnews-widget.github.io/na-widget/widget.js"></script> 한 줄)
  * /survey/ 상단 TV + 전광판 + 시상대 + 하단 통합 + 모바일 🧭 시트 — 전체 try/catch 샌드박스 · 개인정보 수집 0 · 외부 서버 전송 0.
+ * v5.8.9 (2026-12-26) ① 어워즈 한눈에 2탭 — 많이 본 뉴스 제거 · 팬레터 기본 1차 · 생일·스케줄 2번째 ② 모바일 다음 부문 투표하러 가기 50px 슬림 1줄 도킹 바 상시 고정(16초 자동 숨김 폐지 · ✕ 닫기 전까지 · ↑ 버튼과 겹침 0) ③ CBC 3채널 화보 최신작 자동 갱신 — EP.01 1번 칸 고정 해제 · 채널별 최신 3편 매시 로테이션 · GitHub Actions yt_pool.json fetch(실패 시 내장 스냅샷 폴백) ④ 24시간 24부문 정각 시계 — 같은 시각 재진입 가드(prev===stamp) 버그 수정(그동안 호스트 기본 네오스타상으로 떨어짐) · diag ver v5.8.9.
  * v5.8.8 (2026-12-26) 무음 맥시멈 축하 효과: 전 순위(1~20등+) 100% 동일 5종 풀세트 — ① 2단 황금 폭죽 + 샴페인 컨페티(중앙 1차 → 0.25s 뒤 좌우 골드 샤워 · 초경량 Canvas) ② 카드 골드 파동 링 2겹 ③ +1 황금 숫자 ④ 모바일 2단 햅틱 vibrate([30,40,60]) ⑤ 황금 응원 스탬프(★ '오늘 n번째 응원' · localStorage 일일 카운터) · 공용 window.naCelebrateFX(targetEl, opts) 1줄 호출(투표 완료·생일 축하·공연 응원·게시판 댓글 응원하기) · 완전 무음 · 기존 1·2·3등 tier 차별화 제거 · bbs_11 목록 날짜 칸 1줄 고정 · diag ver v5.8.8.
  * v5.8.7 (2026-12-26) 투표 결과 팝업 통일 + 한 클릭 중복 POST 차단: ① 성공·already 구분 없이 긍정 팝업 하나 — 제목 '투표가 완료되었습니다!' / '{후보명}님께 마음이 전달되었어요' / 골드 강조 '다음 투표는 {HH시 MM분} 이후' ('이미 투표하셨습니다!' 완전 제거 · 서버 when 의 HH시 MM분 그대로) ② CSS587 팝업 2·3줄 타이포 ③ na531AjaxHook 같은 answer POST 진행 중(12s)이면 두 번째 발사 폐기(dup-drop · 한 클릭 안 호스트 vote() 2회 호출까지 차단) ④ diag ver v5.8.7.
  * v5.8.6 (2026-12-26) 종합 정리 패치: ① 전 부문 모든 후보 2줄 칼각 — CSS586: 1줄 득표수+% / 2줄 역전 배지 (p5-cmid flex line-break ::before order2 flex-basis 100% height 0 · rchip order3 margin-top 3px · PC·모바일 공통 · 3%/2%/0% 도 무조건 2줄) ② CBC 3채널 화보 아래 빈 가로 구분선 2줄 제거(na586DivClean — #na58-yt 뒤 빈 div border-top/padding-top 만 숨김 · AdSense 무접촉) ③ 상단 v4 TV CH1·DATA[0] → T4Wq-xSvbvg(12월의 베스트 스타 TOP 10 · 새 썸네일 i.ytimg maxresdefault ?v=586) · 하단 화보 1번 새 썸네일 캐시버스터 ④ 투표 연타 중복 POST 잠금(응답 대기 15s · data-na586-busy · 버튼·후보 잠금) · syncVotedV50→na561ForcePick({sync:true}) t 재무장 차단 · already 거절 시 클릭 후보 ✓ 내 픽 완료 굳힘 차단.
@@ -49,8 +50,14 @@
         var KEY='na53_clock_v1';
         var prev=null;
         try{ prev=sessionStorage.getItem(KEY); }catch(e1){}
-        if(prev===stamp){ return; }
-        try{ sessionStorage.setItem(KEY, stamp); }catch(e2){}
+        /* v5.8.9 (2026-12-26) 가드 수정 — 같은 시각(stamp)에 다시 들어와도 현재 시각 부문으로 보낸다.
+           기존: prev===stamp 면 return → sc_category 없는 /survey/ 그대로 → 호스트 기본 '가수부문 네오스타상' 고정으로 보임.
+           이제: 5초 안에 같은 stamp 로 또 오면(리다이렉트 루프)만 멈추고, 그 외에는 매번 현재 시각 부문으로 보낸다. */
+        var pv=prev?String(prev).split('|'):[];
+        var prevStamp=pv[0]||'', prevAt=parseInt(pv[1],10)||0;
+        var tnow=Date.now();
+        if(prevStamp===stamp && (tnow-prevAt)<5000){ return; }
+        try{ sessionStorage.setItem(KEY, stamp+'|'+tnow); }catch(e2){}
         location.replace('/survey/index.html?sc_ym='+ym+'&sc_category='+code);
       }catch(e){}
     })();
@@ -67,6 +74,7 @@
   var CSS586="/* v5.8.6 ① 전 후보 2줄 칼각(득표수+% / 역전 배지) ② 화보 아래 빈 구분선 2줄 제거 ④ 투표 응답 대기 잠금 */#p5-root .p5-cmid{flex-wrap:wrap !important;row-gap:0 !important;align-content:center !important;align-items:center !important;}#p5-root .p5-cmid::before{content:'';order:2;flex:0 0 100% !important;width:100%;height:0;min-height:0;margin:0;padding:0;border:0;pointer-events:none;}#p5-root .p5-cmid>.p5-cv,#p5-root .p5-cmid>.p5-cpct2,#p5-root .p5-cmid>.p5-cj{order:1;}#p5-root .p5-cmid>.p5-rchip{order:3;flex:0 0 auto !important;width:auto !important;max-width:100% !important;min-width:0 !important;margin-left:0 !important;margin-top:3px !important;justify-self:start !important;align-self:center !important;}#p5-root[data-na586-busy] .p5-vote,#p5-root[data-na586-busy] .p5-cta{pointer-events:none !important;cursor:progress !important;}#p5-root[data-na586-busy] .p5-vote{opacity:.72 !important;}#p5-root [data-na586-busy='1']{pointer-events:none !important;cursor:progress !important;}#month-select>#na58-yt~div:empty[style*='border-top:1px solid rgba(255,255,255,.35)']{display:none !important;}#p5-root .p5-cmid>.p5-rchip{overflow:hidden !important;}#p5-root .p5-cmid>.p5-rchip>.p5-rtx{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}@media (min-width:769px){#p5-root .p5-card{grid-template-columns:26px 54px minmax(0,.6fr) minmax(0,1.6fr) auto !important;}}@media (min-width:769px) and (max-width:1099px){#p5-root .p5-card{grid-template-columns:24px 46px minmax(0,.55fr) minmax(0,1.6fr) auto !important;}}";
   var CSS587="/* v5.8.7 투표 완료 팝업 3단 — 제목 / {후보명}님께 마음이 전달되었어요 / 골드 강조 다음 투표는 HH시 MM분 이후 */#na53-vote-pop .na53-vp-t{font-size:18px;line-height:1.3;}#na53-vote-pop .na53-vp-s .na587-p2{display:block;font-size:14px;font-weight:800;color:#F4E6C8;line-height:1.55;word-break:keep-all;}#na53-vote-pop .na53-vp-s .na587-next{display:block;margin-top:8px;padding:7px 10px 6px;border-radius:10px;border:1px solid rgba(232,198,117,.6);background:linear-gradient(180deg,rgba(232,198,117,.2) 0%,rgba(232,198,117,.06) 100%);box-shadow:inset 0 1px 0 rgba(255,244,214,.16);font-size:clamp(13px,4.2vw,15.5px);font-weight:900;color:#FFE9B0;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;word-break:keep-all;}";
   var CSS588="/* ===== v5.8.8 무음 맥시멈 축하 효과 — 전 순위 100% 동일 5종 풀세트 (오디오 0건) ===== */#na588-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10050;display:block;}#na588-rings,#na588-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10050;}.na588-ring{position:fixed;display:block;border-radius:20px;border:2px solid rgba(255,228,150,.95);box-shadow:0 0 18px rgba(255,214,120,.85),inset 0 0 18px rgba(255,214,120,.34),0 0 2px rgba(255,244,210,.9);pointer-events:none;will-change:transform,opacity;animation:na588Ring .9s cubic-bezier(.2,.7,.25,1) forwards;}.na588-ring.r2{animation-duration:1.12s;animation-delay:.16s;}@keyframes na588Ring{0%{transform:scale(1);opacity:.96}65%{opacity:.5}100%{transform:scale(1.08);opacity:0}}.na588-plus{position:fixed;display:block;font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',Arial,sans-serif;font-weight:900;font-size:19px;line-height:1;letter-spacing:-.02em;color:#FFE9A8;-webkit-text-fill-color:transparent;background:linear-gradient(180deg,#FFFBE8 0%,#FFE08A 42%,#E0A63C 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 7px rgba(255,206,110,.95));white-space:nowrap;pointer-events:none;will-change:transform,opacity;animation:na588Plus 1.2s cubic-bezier(.2,.75,.2,1) forwards;}@keyframes na588Plus{0%{transform:translateY(6px) scale(.7);opacity:0}18%{transform:translateY(0) scale(1.12);opacity:1}55%{opacity:1}100%{transform:translateY(-46px) scale(1.06);opacity:0}}.na588-stamp{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid rgba(255,226,150,.62);background:linear-gradient(180deg,rgba(255,226,150,.22),rgba(226,190,104,.08));color:#FFE9B0;font-size:11px;font-weight:900;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;box-shadow:0 0 12px rgba(255,206,110,.35);animation:na588Stamp .45s cubic-bezier(.2,1.4,.4,1) both;}.na588-stamp i{font-style:normal;color:#FFE08A;font-size:12px;line-height:1;text-shadow:0 0 6px rgba(255,206,110,.9);}.na588-stamp em{font-style:normal;}@keyframes na588Stamp{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}@media (prefers-reduced-motion:reduce){.na588-ring,.na588-plus{animation:none !important;opacity:0 !important}#na588-fx{display:none !important}}/* v5.8.8 게시판(bbs_11) 목록 날짜 칸 1줄 고정 — 실서식 .bbs-skin 은 list 클래스가 없다('bbs-skin dark awards-bbs') → .bbs-skin 전체 매칭 */body.na56-bbs .bbs-skin table td[data-na588date=\"1\"],body.na56-bbs .bbs-skin table th[data-na588date=\"1\"]{white-space:nowrap !important;word-break:keep-all !important;overflow-wrap:normal !important;letter-spacing:-.01em;}body.na588-bbs11 .bbs-skin table td.show-static-medium,body.na588-bbs11 .bbs-skin table th.show-static-medium{white-space:nowrap !important;word-break:keep-all !important;}";
+  var CSS589="/* ===== v5.8.9 모바일 '다음 부문 투표하러 가기' 50px 슬림 1줄 도킹 바 — ✕ 닫기 전까지 상시 (16초 자동 숨김 폐지) ===== */@media (max-width:1023px){#na52-bar{flex-direction:row !important;align-items:center !important;gap:8px !important;width:min(94vw,460px) !important;height:50px !important;min-height:50px !important;max-height:50px !important;padding:0 46px 0 8px !important;border-radius:16px !important;}#na52-bar .na52-bar-top{position:absolute !important;right:7px !important;top:50% !important;transform:translateY(-50%) !important;display:block !important;margin:0 !important;padding:0 !important;}#na52-bar .na52-bar-top .na52-bar-stamp{display:none !important;}#na52-bar .na52-bar-x{display:inline-flex !important;align-items:center !important;justify-content:center !important;width:34px !important;height:34px !important;flex:0 0 34px !important;padding:0 !important;font-size:13px !important;}#na52-bar .na52-bar-foot{display:none !important;}#na52-bar .na52-bar-next{flex:1 1 auto !important;width:auto !important;min-width:0 !important;height:36px !important;margin:0 !important;padding:0 8px !important;font-size:13px !important;border-radius:11px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}body.na52-baron #na50-toast{bottom:calc(74px + 56px + env(safe-area-inset-bottom,0px)) !important;}}";
   var HC='highrp'+'m';
   var H="<div id=\"na-v4tv-v1\" role=\"region\" aria-label=\"네티즌 어워즈 × CBC TV — 오늘의 경제 1줄 롤링\">\n<div class=\"haloB\" aria-hidden=\"true\"></div>\n<div class=\"panelB\">\n<div class=\"screen\">\n<img class=\"screen-img is-on\" data-ch=\"0\" src=\"https://i.ytimg.com/vi/T4Wq-xSvbvg/maxresdefault.jpg?v=586\" width=\"1280\" height=\"720\" alt=\"12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01 — 단박 CBC\" loading=\"eager\" decoding=\"async\">\n<img class=\"screen-img\" data-ch=\"1\" src=\"https://cbcnews-widget.github.io/na-widget/thumb_v4_ch2.jpg?v=46\" width=\"1280\" height=\"720\" alt=\"별밤 속으로 · 음악다방 — 비 오는 카페 피아노 — 단박 CBC\" loading=\"lazy\" decoding=\"async\">\n<img class=\"screen-img\" data-ch=\"2\" src=\"https://cbcnews-widget.github.io/na-widget/thumb_v4_ch3.jpg?v=47\" width=\"1280\" height=\"720\" alt=\"작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬 — 단박 CBC\" loading=\"lazy\" decoding=\"async\">\n<span class=\"glass\" aria-hidden=\"true\"></span>\n<span class=\"glass-sweep\" aria-hidden=\"true\"></span>\n<span class=\"chan-flash\" aria-hidden=\"true\"></span>\n<a class=\"hit\" href=\"https://www.youtube.com/watch?v=T4Wq-xSvbvg&amp;utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_video&amp;utm_content=ch1\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"2|video|ch1_video\" data-url=\"https://www.youtube.com/watch?v=T4Wq-xSvbvg\" aria-label=\"12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01 — TV 화면에서 바로 재생\"></a>\n<div class=\"screen-foot\">\n<span class=\"play\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M8 5.4v13.2L19 12z\"/></svg></span>\n</div>\n<div class=\"econ\" aria-label=\"오늘의 경제 — 1줄 롤링 속보\">\n<span class=\"econ-label\"><i class=\"econ-glint\" aria-hidden=\"true\"></i>오늘의 경제</span>\n<div class=\"econ-stage\">\n<a class=\"econ-item\" href=\"https://www.cbci.co.kr/news/articleView.html?idxno=636889&amp;utm_source=cbci_survey&amp;utm_medium=transfer&amp;utm_campaign=__HC__&amp;utm_content=pos1\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"1|article|pos1\" data-url=\"https://www.cbci.co.kr/news/articleView.html?idxno=636889\"><span class=\"econ-cat\">환급금</span><span class=\"econ-txt\">건강보험 환급금 0원, 병원비 500만원 써도 못 받는 이유는?…2026년 본인부담상한액</span><span class=\"econ-sheen\" aria-hidden=\"true\"></span></a>\n<a class=\"econ-item\" href=\"https://www.cbci.co.kr/news/articleView.html?idxno=638451&amp;utm_source=cbci_survey&amp;utm_medium=transfer&amp;utm_campaign=__HC__&amp;utm_content=pos2\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"1|article|pos2\" data-url=\"https://www.cbci.co.kr/news/articleView.html?idxno=638451\"><span class=\"econ-cat\">지원금</span><span class=\"econ-txt\">정부, 내년 서민금융 31조 투입…&#x27;민생지킴크레딧&#x27; 신설·햇살론 이자 절반 환급</span><span class=\"econ-sheen\" aria-hidden=\"true\"></span></a>\n<a class=\"econ-item\" href=\"https://www.cbci.co.kr/news/articleView.html?idxno=638203&amp;utm_source=cbci_survey&amp;utm_medium=transfer&amp;utm_campaign=__HC__&amp;utm_content=pos3\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"1|article|pos3\" data-url=\"https://www.cbci.co.kr/news/articleView.html?idxno=638203\"><span class=\"econ-cat\">복지</span><span class=\"econ-txt\">2027년 근로장려금 달력…지급 예정 주시,5월엔 정기</span><span class=\"econ-sheen\" aria-hidden=\"true\"></span></a>\n</div>\n<span class=\"econ-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n<span class=\"econ-go\" aria-hidden=\"true\">›</span>\n</div>\n<div class=\"osd\">\n<div class=\"osd-brand\" aria-hidden=\"true\">\n<span class=\"onair-dot\"></span><span class=\"onair-txt\">ON AIR</span><span class=\"osd-sep\"></span><span class=\"osd-name\"><span class=\"osd-full\">네티즌 어워즈 × CBC TV</span><span class=\"osd-short\">CBC TV</span></span>\n</div>\n<button type=\"button\" class=\"pclose\" aria-label=\"재생 닫기\" title=\"닫기\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n<nav class=\"chbar\" aria-label=\"CBC TV 채널 전환\">\n<button type=\"button\" class=\"ch-chip is-on\" data-ch=\"0\" data-track=\"2|ch|ch1\" data-url=\"https://www.youtube.com/watch?v=T4Wq-xSvbvg\" title=\"CH1 단박 CBC · 스타 매거진\" aria-label=\"CH1 단박 CBC — 12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01\" aria-pressed=\"true\"><i class=\"ch-dot\" style=\"--ac:#8F7BF2\" aria-hidden=\"true\"></i><b class=\"ch-num\">CH1</b><span class=\"ch-name\"><span class=\"ch-long\">스타매거진</span><span class=\"ch-short\">매거진</span></span></button>\n<button type=\"button\" class=\"ch-chip\" data-ch=\"1\" data-track=\"2|ch|ch2\" data-url=\"https://www.youtube.com/watch?v=jfwqIWDnj4I\" title=\"CH2 단박 CBC · 별밤 속으로 · 음악다방 — 비 오는 카페 피아노\" aria-label=\"CH2 단박 CBC — 별밤 속으로 · 음악다방 — 비 오는 카페 피아노\" aria-pressed=\"false\"><i class=\"ch-dot\" style=\"--ac:#E8B34B\" aria-hidden=\"true\"></i><b class=\"ch-num\">CH2</b><span class=\"ch-name\"><span class=\"ch-long\">음악다방</span><span class=\"ch-short\">음악</span></span></button>\n<button type=\"button\" class=\"ch-chip\" data-ch=\"2\" data-track=\"2|ch|ch3\" data-url=\"https://www.youtube.com/watch?v=fW1IsAyUQCo\" title=\"CH3 단박 CBC · 별밤 책방 — 작은 아씨들 겨울밤\" aria-label=\"CH3 단박 CBC — 작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬\" aria-pressed=\"false\"><i class=\"ch-dot\" style=\"--ac:#5CC8FF\" aria-hidden=\"true\"></i><b class=\"ch-num\">CH3</b><span class=\"ch-name\"><span class=\"ch-long\">별밤책방</span><span class=\"ch-short\">책방</span></span></button>\n</nav>\n</div>\n</div>\n</div>\n<div class=\"chinB\">\n<span class=\"chin-side\" aria-hidden=\"true\"></span>\n<div class=\"chin-mid\"><span class=\"pwr-led\" aria-hidden=\"true\"></span><img class=\"chin-mark\" src=\"data:image/png;base64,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\" alt=\"\" aria-hidden=\"true\" width=\"68\" height=\"72\"><span class=\"chin-brand\">CBC OFFICIAL</span></div>\n<nav class=\"sns\" aria-label=\"CBC뉴스 5대 SNS 바로가기\">\n<a class=\"sbtn\" href=\"https://x.com/CBCNEWS0000?utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_sns_x\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"3|sns|sns_x\" data-url=\"https://x.com/CBCNEWS0000\" title=\"X · @CBCNEWS0000\" aria-label=\"CBC뉴스 X @CBCNEWS0000 — 새 창에서 열기\"><span class=\"sbtn-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z\"/></svg></span></a>\n<a class=\"sbtn\" href=\"https://www.threads.com/@cbcnews_netizenawards?utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_sns_threads\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"3|sns|sns_threads\" data-url=\"https://www.threads.com/@cbcnews_netizenawards\" title=\"Threads · @cbcnews_netizenawards\" aria-label=\"CBC뉴스 Threads @cbcnews_netizenawards — 새 창에서 열기\"><span class=\"sbtn-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z\"/></svg></span></a>\n<a class=\"sbtn\" href=\"https://www.facebook.com/cbcnewsnetizenawards/?utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_sns_facebook\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"3|sns|sns_facebook\" data-url=\"https://www.facebook.com/cbcnewsnetizenawards/\" title=\"Facebook · CBC뉴스\" aria-label=\"CBC뉴스 Facebook CBC뉴스 — 새 창에서 열기\"><span class=\"sbtn-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z\"/></svg></span></a>\n<a class=\"sbtn\" href=\"https://www.instagram.com/cbcnews_netizenawards/?utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_sns_instagram\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"3|sns|sns_instagram\" data-url=\"https://www.instagram.com/cbcnews_netizenawards/\" title=\"Instagram · @cbcnews_netizenawards\" aria-label=\"CBC뉴스 Instagram @cbcnews_netizenawards — 새 창에서 열기\"><span class=\"sbtn-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg></span></a>\n<a class=\"sbtn\" href=\"https://www.tiktok.com/@cbcnews_official?utm_source=cbci_survey&amp;utm_medium=widget_v4_rolling_b&amp;utm_campaign=tv_sns_tiktok\" target=\"_blank\" rel=\"noopener noreferrer\" data-track=\"3|sns|sns_tiktok\" data-url=\"https://www.tiktok.com/@cbcnews_official\" title=\"TikTok · @cbcnews_official\" aria-label=\"CBC뉴스 TikTok @cbcnews_official — 새 창에서 열기\"><span class=\"sbtn-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/></svg></span></a>\n</nav>\n</div>\n</div>";
   var DATA=[{"id": "T4Wq-xSvbvg", "href": "https://www.youtube.com/watch?v=T4Wq-xSvbvg&utm_source=cbci_survey&utm_medium=widget_v4_rolling_b&utm_campaign=tv_video&utm_content=ch1", "title": "12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01", "meta": "<b>단박 CBC</b> · 10:41", "aria": "12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01 — TV 화면에서 바로 재생", "track": "2|video|ch1_video"}, {"id": "jfwqIWDnj4I", "href": "https://www.youtube.com/watch?v=jfwqIWDnj4I&utm_source=cbci_survey&utm_medium=widget_v4_rolling_b&utm_campaign=tv_video&utm_content=ch2", "title": "별밤 속으로 · 음악다방 — 비 오는 카페 피아노", "meta": "<b>단박 CBC</b> · 55:54", "aria": "별밤 속으로 · 음악다방 — 비 오는 카페 피아노 — TV 화면에서 바로 재생", "track": "2|video|ch2_video"}, {"id": "fW1IsAyUQCo", "href": "https://www.youtube.com/watch?v=fW1IsAyUQCo&utm_source=cbci_survey&utm_medium=widget_v4_rolling_b&utm_campaign=tv_video&utm_content=ch3", "title": "작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬", "meta": "<b>단박 CBC</b> · 34:35", "aria": "작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬 — TV 화면에서 바로 재생", "track": "2|video|ch3_video"}];
@@ -245,7 +253,7 @@
       if(document.getElementById('na-v4tv-v1')){return;}
       wrap=document.createElement('div');
       wrap.id='na-v4tv-wrap';
-      wrap.innerHTML='<style id="na-v4tv-css">'+CSS+'</style>'+'<style id="na-v4tv-css562">'+CSS562+'</style>'+'<style id="na-v4tv-css563">'+CSS563+'</style>'+'<style id="na-v4tv-css58">'+CSS58+'</style>'+'<style id="na-v4tv-css581">'+CSS581+'</style>'+'<style id="na-v4tv-css582">'+CSS582+'</style>'+'<style id="na-v4tv-css584">'+CSS584+'</style>'+'<style id="na-v4tv-css585">'+CSS585+'</style>'+'<style id="na-v4tv-css586">'+CSS586+'</style>'+'<style id="na-v4tv-css587">'+CSS587+'</style>'+'<style id="na-v4tv-css588">'+CSS588+'</style>'+H.replace(/__HC__/g,HC);
+      wrap.innerHTML='<style id="na-v4tv-css">'+CSS+'</style>'+'<style id="na-v4tv-css562">'+CSS562+'</style>'+'<style id="na-v4tv-css563">'+CSS563+'</style>'+'<style id="na-v4tv-css58">'+CSS58+'</style>'+'<style id="na-v4tv-css581">'+CSS581+'</style>'+'<style id="na-v4tv-css582">'+CSS582+'</style>'+'<style id="na-v4tv-css584">'+CSS584+'</style>'+'<style id="na-v4tv-css585">'+CSS585+'</style>'+'<style id="na-v4tv-css586">'+CSS586+'</style>'+'<style id="na-v4tv-css587">'+CSS587+'</style>'+'<style id="na-v4tv-css588">'+CSS588+'</style>'+'<style id="na-v4tv-css589">'+CSS589+'</style>'+H.replace(/__HC__/g,HC);
       var mode=place(wrap);
       if(!mode){return;}
       root=document.getElementById('na-v4tv-v1');
@@ -515,15 +523,11 @@
         '<header class="nb-head">'+
           '<div class="nb-id"><span class="nb-mark"></span><b>NETIZEN AWARDS</b><span>어워즈 한눈에</span></div>'+
           '<nav class="nb-tabs" role="tablist">'+
-            '<button type="button" class="nb-tab is-on" role="tab" aria-selected="true" data-pane="news">많이 본 뉴스<em>'+news.length+'</em></button>'+
-            '<button type="button" class="nb-tab" role="tab" aria-selected="false" data-pane="fan">팬레터<em>'+esc(fanCount)+'</em></button>'+
+            '<button type="button" class="nb-tab is-on" role="tab" aria-selected="true" data-pane="fan">팬레터<em>'+esc(fanCount)+'</em></button>'+
             '<button type="button" class="nb-tab" role="tab" aria-selected="false" data-pane="day">생일·스케줄<em>'+days.length+'</em></button>'+
           '</nav>'+
         '</header>'+
-        '<div class="nb-pane is-on" data-pane="news" role="tabpanel">'+
-          '<ol class="nb-news">'+newsRows+'</ol>'+
-        '</div>'+
-        '<div class="nb-pane" data-pane="fan" role="tabpanel">'+
+        '<div class="nb-pane is-on" data-pane="fan" role="tabpanel">'+
           '<div class="nb-phead">'+
             '<div class="nb-ptitle">팬레터 <b>'+esc(fanCount)+'</b> <small>팬들의 한마디</small></div>'+
             '<div class="nb-acts"><a class="nb-btn" href="/bbs/writeForm.html?mode=input&amp;table=bbs_12" target="_top">팬레터 쓰기</a>'+
@@ -1462,6 +1466,7 @@
         var b=so.querySelector('.na50-shbtn'); if(b){b.setAttribute('aria-expanded','false');}
       }
     }catch(e){}
+    try{ na589BarBack(); }catch(e589b){}
   }
   function na52BarHide(){
     try{
@@ -1485,7 +1490,7 @@
       if(bar.__t){clearTimeout(bar.__t);}
       bar.__showT=setTimeout(function(){
         try{bar.classList.add('is-show'); document.body.classList.add('na52-baron');}catch(e1){}
-        try{bar.__t=setTimeout(na52BarHide, 16000);}catch(e2){}
+        try{ bar.__na589Seen=1; if(!na589Slim()){ bar.__t=setTimeout(na52BarHide, 16000); } }catch(e2){}
       }, 1100);
     }catch(e){}
   }
@@ -1612,7 +1617,7 @@
       bar.addEventListener('click',function(ev){
         try{
           var t=ev.target;
-          if(t.closest&&t.closest('.na52-bar-x')){na52BarHide(); return;}
+          if(t.closest&&t.closest('.na52-bar-x')){ try{bar.__na589Closed=1;}catch(e589x){} na52BarHide(); return;}
           if(t.closest&&t.closest('.na52-bar-cert')){na52Cert(); return;}
           if(t.closest&&t.closest('.na52-bar-next')){na52BarHide(); na52SheetOpen(); return;}
         }catch(e){}
@@ -3398,7 +3403,7 @@
     return false;
   }
   function na561Diag(){
-    var out={ver:'v5.8.8', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
+    var out={ver:'v5.8.9', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
     try{ out.code=String(na52CurCode()||''); }catch(e){}
     try{ out.ls=localStorage.getItem(NA53_PICK_LS); }catch(e){}
     try{ var l=na561LastGet(); out.last=l?JSON.stringify(l):null; }catch(e){}
@@ -3577,7 +3582,7 @@
   var NA58_ST={busy:0, ym:'', month:null, cache:null};
   var NA58_MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   /* 유튜브 3채널 최신 공개 영상 풀 — work/ growth 스캔 JSON 에서 생성(_v58_1225/yt_pool.json) · 추후 items 배열에 추가만 하면 자동 편입 · API 쿼터 0 */
-  var NA58_YT={"danbake":{"label":"단박 CBC","channelId":"UCjkoqtVO-bu-OKBAJSMG5Ow","items":[{"id":"fW1IsAyUQCo","title":"작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬","at":"2026-12-24T18:30:12Z"},{"id":"jfwqIWDnj4I","title":"비 오는 카페 피아노 1시간 — 빗소리와 함께 듣는 잔잔한 피아노 연주 | 별밤 속으로 · 음악다방 4호","at":"2026-12-24T17:21:42Z"},{"id":"Np6XUSY2Z3A","title":"하얀 설산과 난롯가, 겨울의 세레나데 — 차이콥스키 · 쇼팽 · 사티 | 별밤 속으로 · 음악다방 3호","at":"2026-12-24T12:00:38Z"},{"id":"r1iVV9dQ2Tg","title":"뉴질랜드 연가 포카레카레 아나 · 대니 보이 — 전쟁터의 그리움 | 별밤 속으로 · 음악다방 2호","at":"2026-12-24T11:00:09Z"},{"id":"3P7_7W7ICbE","title":"천오백만 원짜리 롤렉스, 원래는 '잠수부를 살리려고' 만들었다 | 이 브랜드의 비밀 EP.04","at":"2026-12-24T10:00:21Z"},{"id":"QxGHneEmWmI","title":"라이즈 원빈, 주얼리보다 빛나는 조각 비주얼 | CBC뉴스","at":"2026-12-24T00:35:21Z"},{"id":"Jp9PV8VMmeM","title":"NASA가 부수지 못한 시계 | 오메가 스피드마스터, 달과 아폴로 13호 (이 브랜드의 비밀 EP.02)","at":"2026-12-23T09:53:45Z"},{"id":"KCwA0iQwQjo","title":"990g 노트북, 7가지 시험을 통과한 비밀 | LG 그램 10년 감량 전쟁 (이 브랜드의 비밀 EP.01)","at":"2026-12-23T09:53:23Z"},{"id":"YxnYlafMaaI","title":"경찰 바디캠 시속 130마일 대추격전 — PIT 기동 단 0.8초 | 단박에 스페셜 큐","at":"2026-12-23T06:00:31Z"},{"id":"JE3YEFVou5w","title":"지금은? 변우석 1위 | 12/23 단박에 베스트 13 몰아보기","at":"2026-12-23T01:31:08Z"},{"id":"VVFpFGZ2MOM","title":"쇼팽 녹턴 Op.9 No.2 · 드뷔시 달빛 — 1970 그 시절 심야 음악다방 | 별밤 속으로 · 음악다방 1호","at":"2026-12-22T12:00:38Z"},{"id":"WkqrMF4XDOg","title":"오 헨리 『크리스마스 선물』 — 가장 가난했던 두 사람의 가장 값진 선물 | 별밤 책방 1호 · DJ 정윤슬","at":"2026-12-22T11:00:17Z"}]},"world":{"label":"월드 CBC","channelId":"UCVej_jGq2J2ZnBJsq-UqX3Q","items":[{"id":"HlsZQzquU4Y","title":"One Way Only — The Rolex Submariner Was Built to Bring a Diver Home Alive (1953) (4K)","at":"2026-12-25T00:00:16Z"},{"id":"cKqVNHvTpkU","title":"2026: We Went Back to the Moon — NASA's Year in Review (4K)","at":"2026-12-24T15:50:06Z"},{"id":"pCVLloFng7g","title":"B-2 Spirit: The Bomber With No Tail — 21 Built, $2 Billion Each (4K)","at":"2026-12-24T15:20:08Z"},{"id":"M32nHKRZcng","title":"He Tried to Hide in a Chimney — Then Needed the Cops to Pull Him Out","at":"2026-12-24T14:45:12Z"},{"id":"UMtIYph6FIQ","title":"Only One Watch Survived NASA's 11 Tests — Then It Went to the Moon (4K)","at":"2026-12-24T13:00:06Z"},{"id":"3ur8LWVJzJE","title":"130 MPH Bodycam Pursuit: The 0.8-Second PIT That Ends a Chase","at":"2026-12-24T00:30:02Z"},{"id":"7LAxnrNAG6M","title":"990g Laptop, 7 Military Tests: Inside LG gram's War on Weight (4K)","at":"2026-12-24T00:00:35Z"},{"id":"n6eTW-pkcVA","title":"Lion vs Hyena: 3 Lions vs 20 Hyenas — The Endless Night War","at":"2026-12-23T00:30:12Z"},{"id":"QO4qz4edt60","title":"B-1B Lancer: Four Pillars of Fire at Mach 1.25 — The 34-Ton Supersonic Bomber","at":"2026-12-22T00:30:27Z"},{"id":"r7kmSep9g18","title":"Open the Trunk? 3 Minutes Into a Routine Stop, Everything Changed","at":"2026-12-21T17:31:00Z"},{"id":"uiw8Rr9WlOU","title":"600 KG Giants Collide: Alaskan Kodiak Bear War at Brooks Falls","at":"2026-12-21T16:30:07Z"},{"id":"htOZ8inEmsc","title":"AC-130 Gunship Night Ops: 105mm Howitzer From Above","at":"2026-12-21T15:30:08Z"}]},"deepworld":{"label":"CGN","channelId":"UCYAYJC0MffwMkzcZEBVE0PQ","items":[{"id":"E-bfaTWtPGw","title":"Turkiye's S-400 Exit — Can It Win Back the F-35? | CGN Special Report","at":"2026-12-24T14:09:40Z"},{"id":"cWsdhlwNNcE","title":"Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report","at":"2026-12-24T08:09:27Z"},{"id":"hM-lpK7qQBc","title":"Nile Crocodile vs Hippopotamus: Who Really Rules Africa's Rivers?","at":"2026-12-21T13:30:15Z"},{"id":"C3-lmNhRc4o","title":"Siberian Tiger vs Brown Bear: Who Truly Rules the Frozen Taiga?","at":"2026-12-20T02:11:11Z"},{"id":"Cb-APdCdZQc","title":"Turkiye Begins Relinquishing Russian S-400s in Bid for F-35s | CGN #shorts","at":"2026-12-24T12:00:15Z"},{"id":"WYrFehmIcgM","title":"Saudi Forces Down Houthi Missile, 4 Drones; Houthis Claim Energy Hits | CGN #shorts","at":"2026-12-24T04:57:00Z"},{"id":"3bFusoVSSRY","title":"Ukraine-Russia 48-Hour Christmas Ceasefire Begins After 16 Killed | CGN #shorts","at":"2026-12-23T21:19:42Z"},{"id":"u_bT2W3rRB4","title":"Drones Hit Three Oil Tankers Off Iraq's Basra Port | CGN #shorts","at":"2026-12-23T20:30:00Z"},{"id":"N8sr9fwm9rQ","title":"Finland Shoots Down Unknown Object From East — First Since WWII | CGN #shorts","at":"2026-12-23T17:00:36Z"},{"id":"Epe5LxzhUWU","title":"Russia Kills at Least 14 Hours Before Christmas Ceasefire | CGN #shorts","at":"2026-12-23T11:20:15Z"},{"id":"mIyaZ3U-l1A","title":"Yemen Strike Kills 17 as Houthis and Government Trade Blame | CGN #shorts","at":"2026-12-22T17:30:59Z"},{"id":"a-GJTJRh8IY","title":"Unidentified Drone Strike in Iraq Kills 1 Iraqi, 3 Iranians | CGN #shorts","at":"2026-12-22T16:54:04Z"}]}};
+  var NA58_YT={"danbake":{"label":"단박 CBC","channelId":"UCjkoqtVO-bu-OKBAJSMG5Ow","items":[{"id":"lpwD7dtUn2c","title":"눈의 여왕 겨울밤 낭독 27분 — 안데르센이 들려주는 얼음 궁전 이야기 | 별밤 책방 5호 · DJ 정윤슬","at":"2026-12-26T13:00:33Z"},{"id":"gIY_VC2j-U8","title":"[별이 별에게 ⑧] 캐리 그랜트 × 이병헌 — 100년을 건너온 두 얼굴 #shorts","at":"2026-12-26T11:30:30Z"},{"id":"4vl4ENhaYEE","title":"천만 원짜리 라이카, 원래는 천식 때문에 태어났다 | 이 브랜드의 비밀 EP.05","at":"2026-12-26T10:00:12Z"},{"id":"MuMSr9Are1I","title":"손석구 '푸른길' 글로벌 1위…박보영과 '너와 함께라면' 촬영 중 #shorts","at":"2026-12-26T06:20:02Z"},{"id":"_ERyaNpSZdQ","title":"송강, 환갑 킬러가 20대로…웹툰 원작 '킬러 배드로' 주인공 #shorts","at":"2026-12-26T04:20:07Z"},{"id":"EJmAG030uTY","title":"남주혁, 소원 들어주는 앱에 빠졌다…디즈니+ '코드' 상반기 공개 #shorts","at":"2026-12-26T02:20:01Z"},{"id":"6moVBWvZG2o","title":"마하 3.2의 그림자, SR-71 블랙버드 — 미사일보다 빠른 정찰기의 비밀 | 보이지 않던 세상 3호","at":"2026-12-25T14:30:08Z"},{"id":"T4Wq-xSvbvg","title":"12월의 베스트 스타 TOP 10 — 한 표가 순위를 바꿨다 | 네티즌 어워즈 스타 매거진 EP.01","at":"2026-12-25T12:30:25Z"},{"id":"M9mB_RFF_QQ","title":"김희애, 23살 연하 노상현에 빠졌다…JTBC '골드디거' 1월 23일 첫 방송 #shorts","at":"2026-12-25T10:30:16Z"},{"id":"HDO2G1LsWpE","title":"문상민, KBS 연기대상 3년 연속 MC…'은애하는 도적님아' 로코대군 #shorts","at":"2026-12-25T08:30:11Z"},{"id":"IcrnBSrYBGo","title":"엔하이픈 성훈, 빌보드 핫100 93위…26일 나고야 돔 투어 시동 #shorts","at":"2026-12-25T04:25:18Z"},{"id":"fW1IsAyUQCo","title":"작은 아씨들 겨울밤 낭독 35분 — 난롯가에서 듣는 크리스마스 이야기 | 별밤 책방 4호 · DJ 정윤슬","at":"2026-12-24T18:30:12Z"}]},"world":{"label":"월드 CBC","channelId":"UCVej_jGq2J2ZnBJsq-UqX3Q","items":[{"id":"LhMQ8mhw7iI","title":"The Helicopter Couldn't Fly — So Border Patrol Carried Her Down the Mountain","at":"2026-12-26T13:30:35Z"},{"id":"OWgRH3xeYQI","title":"Born From Asthma — The Leica That Put Photography in One Hand (1925) (4K)","at":"2026-12-26T00:00:05Z"},{"id":"rZVXbiq5v2c","title":"Voyager 1: A Letter Beyond the Solar System","at":"2026-12-25T13:00:20Z"},{"id":"71WI4VNJDb0","title":"Hoover Dam: Concrete That Changed the Desert","at":"2026-12-25T10:00:00Z"},{"id":"rvfxWrXGrns","title":"Concorde: The 3.5-Hour Dream That Vanished","at":"2026-12-25T07:00:13Z"},{"id":"HlsZQzquU4Y","title":"One Way Only — The Rolex Submariner Was Built to Bring a Diver Home Alive (1953) (4K)","at":"2026-12-25T00:00:16Z"},{"id":"cKqVNHvTpkU","title":"2026: We Went Back to the Moon — NASA's Year in Review (4K)","at":"2026-12-24T15:50:06Z"},{"id":"pCVLloFng7g","title":"B-2 Spirit: The Bomber With No Tail — 21 Built, $2 Billion Each (4K)","at":"2026-12-24T15:20:08Z"},{"id":"M32nHKRZcng","title":"He Tried to Hide in a Chimney — Then Needed the Cops to Pull Him Out","at":"2026-12-24T14:45:12Z"},{"id":"UMtIYph6FIQ","title":"Only One Watch Survived NASA's 11 Tests — Then It Went to the Moon (4K)","at":"2026-12-24T13:00:06Z"},{"id":"3ur8LWVJzJE","title":"130 MPH Bodycam Pursuit: The 0.8-Second PIT That Ends a Chase","at":"2026-12-24T00:30:02Z"},{"id":"7LAxnrNAG6M","title":"990g Laptop, 7 Military Tests: Inside LG gram's War on Weight (4K)","at":"2026-12-24T00:00:35Z"}]},"deepworld":{"label":"CGN","channelId":"UCYAYJC0MffwMkzcZEBVE0PQ","items":[{"id":"zLMppJOd01c","title":"One Shot: Carrier Strike Group vs Nuclear Submarine — The One-Shot Rule | CGN Global Deep Dive","at":"2026-12-26T09:00:30Z"},{"id":"E-bfaTWtPGw","title":"Turkiye's S-400 Exit — Can It Win Back the F-35? | CGN Special Report","at":"2026-12-25T09:00:41Z"},{"id":"Cb-APdCdZQc","title":"Turkiye Begins Relinquishing Russian S-400s in Bid for F-35s | CGN #shorts","at":"2026-12-24T12:00:15Z"},{"id":"cWsdhlwNNcE","title":"Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report","at":"2026-12-24T08:09:27Z"},{"id":"WYrFehmIcgM","title":"Saudi Forces Down Houthi Missile, 4 Drones; Houthis Claim Energy Hits | CGN #shorts","at":"2026-12-24T04:57:00Z"},{"id":"3bFusoVSSRY","title":"Ukraine-Russia 48-Hour Christmas Ceasefire Begins After 16 Killed | CGN #shorts","at":"2026-12-23T21:19:42Z"},{"id":"u_bT2W3rRB4","title":"Drones Hit Three Oil Tankers Off Iraq's Basra Port | CGN #shorts","at":"2026-12-23T20:30:00Z"},{"id":"N8sr9fwm9rQ","title":"Finland Shoots Down Unknown Object From East — First Since WWII | CGN #shorts","at":"2026-12-23T17:00:36Z"},{"id":"Epe5LxzhUWU","title":"Russia Kills at Least 14 Hours Before Christmas Ceasefire | CGN #shorts","at":"2026-12-23T11:20:15Z"},{"id":"mIyaZ3U-l1A","title":"Yemen Strike Kills 17 as Houthis and Government Trade Blame | CGN #shorts","at":"2026-12-22T17:30:59Z"},{"id":"a-GJTJRh8IY","title":"Unidentified Drone Strike in Iraq Kills 1 Iraqi, 3 Iranians | CGN #shorts","at":"2026-12-22T16:54:04Z"},{"id":"jBPQi7uzU6Q","title":"India Coal Mine Disaster: 58 Missing, 36 Bodies Recovered as Families Protest Delays | CGN #shorts","at":"2026-12-22T16:24:24Z"}]}};
 
   function na58Esc(s){ try{ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }catch(e){ return ''; } }
   function na58Kst(){ try{ return new Date(Date.now()+9*3600*1000); }catch(e){ return new Date(); } }
@@ -3711,15 +3716,22 @@
 
   /* ---------- ⑤ 하단 유튜브 3채널 화보 3장 ---------- */
   function na58YtHour(){ try{ return Math.floor((Date.now()+9*3600000)/3600000); }catch(e){ return 0; } }
-  /* v5.8.3 (2026-12-25) 하단 화보 1번 칸(단박 CBC) 우선 고정 — 스타 매거진 EP.01. 2·3번(월드 CBC·CGN)은 기존 매 시 정각 로테이션 유지 */
-  var NA58_YT_PIN={danbake:{id:'T4Wq-xSvbvg',title:'12월의 베스트 스타 TOP 10 — 네티즌 어워즈 스타 매거진 EP.01',url:'https://youtu.be/T4Wq-xSvbvg',q:'586'}};
+  /* v5.8.9 (2026-12-26) 화보 최신작 자동 로테이션 — v5.8.3 EP.01 1번 칸 영구 고정 해제(❤️BOSS 확정).
+     1·2·3번 모두 채널별 '최신 3편' 안에서 매시 정각 교체 · 날짜 오프셋(+하루)으로 같은 시각 다음 날과 겹치지 않음.
+     풀 데이터는 GitHub Actions 가 매시 갱신하는 yt_pool.json 을 fetch 해 교체(실패 시 내장 스냅샷 폴백). */
+  function na589YtIdx(hour, top){
+    try{
+      if(!(top>1)){ return 0; }
+      var day=Math.floor(hour/24);
+      return (((hour+day)%top)+top)%top;
+    }catch(e){ return 0; }
+  }
   function na58YtPick(ch, hour){
     try{
-      if(NA58_YT_PIN[ch]){ return NA58_YT_PIN[ch]; }
       var it=(NA58_YT[ch]&&NA58_YT[ch].items)||[];
       if(!it.length){ return null; }
-      var i=((hour%it.length)+it.length)%it.length;
-      return it[i];
+      var top=Math.min(3, it.length);
+      return it[na589YtIdx(hour, top)];
     }catch(e){ return null; }
   }
   function na58YtCard(ch, hour, n){
@@ -3759,6 +3771,7 @@
       var now=Date.now();
       var ms=3600000-(now%3600000)+700;
       setTimeout(function(){
+        try{ na589YtRefresh(); }catch(e9r){}
         try{ if(document.getElementById('na58-yt')){ na58YtBuild(na58YtHour()); } }catch(e){}
         na58YtArm();
       }, ms);
@@ -3775,6 +3788,7 @@
       sec.innerHTML='<header class="ny-head"><span class="ny-ttl"><i class="ny-dot" aria-hidden="true"></i><b>CBC 3채널 화보</b></span><span class="ny-sub">매 시 정각 새 화보 · 최신작 3편</span></header><div class="ny-row"></div>';
       bot.parentNode.insertBefore(sec, bot.nextSibling);
       na58YtBuild(na58YtHour());
+      try{ na589YtRefresh(); }catch(e9y){}
       if(!window.__na58YtArmed){ window.__na58YtArmed=1; na58YtArm(); }
       window.__na58YtAt=function(h){ try{ na58YtBuild(h); return window.__na58Yt; }catch(e){ return null; } };
     }catch(e){}
@@ -3802,12 +3816,12 @@
       var el=document.getElementById('na563-month');
       var yt=document.getElementById('na58-yt');
       var cards=yt?yt.querySelectorAll('.ny-card').length:0;
-      return {ver:'v5.8.8', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
+      return {ver:'v5.8.9', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
         plate:!!plate, plateBorder:pcs?(pcs.borderTopWidth+' '+pcs.borderTopColor):null, plateRadius:pcs?pcs.borderRadius:null,
         plateShadow:pcs?pcs.boxShadow:null, plateBg:pcs?pcs.backgroundColor:null,
         yt:!!yt, ytCards:cards, ytHour:yt?yt.getAttribute('data-h'):null, ytData:window.__na58Yt||null,
         vip:window.__na58Vip||null};
-    }catch(e){ return {ver:'v5.8.8'}; }
+    }catch(e){ return {ver:'v5.8.9'}; }
   };
 
   /* ===== v5.8.1 (2026-12-25) 모바일 위계 확대 · 안내문 2줄 · 토스트 하단 이동 =====
@@ -3816,7 +3830,7 @@
         2줄: (투표는 60초 이내 집계 반영)
      ② CSS581 — 모바일(≤640) 타이틀 +38~40% · 3칸 카운터 +20% & 간격 · 토스트 하단 슬림 카드
      ③ na53NotePlace(≤640) — 화면 하단 슬림 카드 (부문이동 FAB 86+34 위 · 고정광고 회피) → 상단 26.12 가림 0px */
-  var NA581_ST={notice:false, ver:'v5.8.8'};
+  var NA581_ST={notice:false, ver:'v5.8.9'};
 
   function na581Notice(){
     try{
@@ -3842,12 +3856,12 @@
       var nr=null, nb=null;
       if(note){ var r=note.getBoundingClientRect(); nr=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]; nb=getComputedStyle(note).bottom; }
       var ncs=nt?getComputedStyle(nt):null;
-      return {ver:'v5.8.8', noticeMarked: nt?nt.getAttribute('data-na581'):null,
+      return {ver:'v5.8.9', noticeMarked: nt?nt.getAttribute('data-na581'):null,
         noticeText: nt?(nt.innerText||'').replace(/\s+/g,' ').trim():null,
         noticeLines: (nt&&ncs)?Math.round((nt.getBoundingClientRect().height-parseFloat(ncs.paddingTop))/parseFloat(ncs.lineHeight)):null,
         noticeFs: ncs?ncs.fontSize:null,
         noteShown: note?note.classList.contains('is-show'):false, noteRect:nr, noteBottom:nb};
-    }catch(e){ return {ver:'v5.8.8'}; }
+    }catch(e){ return {ver:'v5.8.9'}; }
   };
 
   /* ===== v5.8.2 (2026-12-25) 모바일 맨 위 🧭 부문 이동 FAB 숨김 =====
@@ -3925,10 +3939,10 @@
     try{
       var fab=document.getElementById('na52-fab');
       var fcs=fab?getComputedStyle(fab):null;
-      return {ver:'v5.8.8', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
+      return {ver:'v5.8.9', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
         bodyTop:document.body.classList.contains('na582-fabtop'),
         fab: fab?{disp:fcs.display, op:fcs.opacity, vis:fcs.visibility, pe:fcs.pointerEvents, tr:fcs.transform, docked:fab.classList.contains('na56-docked')}:null};
-    }catch(e){ return {ver:'v5.8.8'}; }
+    }catch(e){ return {ver:'v5.8.9'}; }
   };
 
   /* ===== v5.8.6 (2026-12-26) ④ 투표 연타 중복 POST 잠금 + 구조 버그 2건 =====
@@ -4007,10 +4021,10 @@
   window.__na586Diag=function(){
     try{
       var root=document.getElementById('p5-root');
-      return {ver:'v5.8.8', busy:NA586_ST.busy, busyAns:NA586_ST.ans, busyAttr:!!(root&&root.getAttribute('data-na586-busy')),
+      return {ver:'v5.8.9', busy:NA586_ST.busy, busyAns:NA586_ST.ans, busyAttr:!!(root&&root.getAttribute('data-na586-busy')),
         done:NA586_ST.done, endReason:NA586_ST.endReason, divGone:NA586_ST.divGone, dupDrop:(window.__na586DupDrop||0),
         goneEls:document.querySelectorAll('[data-na586-gone="1"]').length, yt:!!document.getElementById('na58-yt')};
-    }catch(e){ return {ver:'v5.8.8'}; }
+    }catch(e){ return {ver:'v5.8.9'}; }
   };
 
   /* ===== v5.8.8 (2026-12-26) 무음 맥시멈 축하 효과 — 전 순위 100% 동일 5종 풀세트 · window.naCelebrateFX(targetEl, opts) =====
@@ -4434,6 +4448,84 @@
       if(stEl){ stEl.innerHTML='다음 투표는 <b>'+na55FmtKstHM(t+NA53_COOL)+'</b> 이후 · 다른 부문은 지금 바로!'; }
     }catch(e){}
   }
+  /* ===== v5.8.9 (2026-12-26) 모바일 '다음 부문' 슬림 1줄 도킹 바 상시 고정 + CBC 3채널 화보 최신작 자동 갱신 ===== */
+  function na589Slim(){
+    try{ return !!(window.matchMedia&&window.matchMedia('(max-width:1023px)').matches); }catch(e){ return false; }
+  }
+  /* 바를 시트 열기 때문에 잠깐 숨긴 경우 → 시트를 닫으면 다시 표시(✕ 로 닫은 경우는 제외) */
+  function na589BarBack(){
+    try{
+      if(!na589Slim()){ return; }
+      var bar=document.getElementById('na52-bar'); if(!bar){ return; }
+      if(bar.__na589Closed||!bar.__na589Seen){ return; }
+      bar.classList.add('is-show'); document.body.classList.add('na52-baron');
+    }catch(e){}
+  }
+  var NA589_YT_URL='https://cbcnews-widget.github.io/na-widget/yt_pool.json';
+  var NA589_ST={live:0, at:'', n:0, err:''};
+  function na589YtOk(j){
+    try{
+      if(!j||typeof j!=='object'){ return false; }
+      var ks=['danbake','world','deepworld'], i, k, n=0;
+      for(i=0;i<ks.length;i++){
+        var c=j[ks[i]]; if(!c||!c.items||!c.items.length){ return false; }
+        var ok=0;
+        for(k=0;k<c.items.length;k++){ var it=c.items[k]; if(it&&it.id&&/^[A-Za-z0-9_-]{11}$/.test(String(it.id))&&it.title){ ok++; } }
+        if(ok>=3){ n++; }
+      }
+      return n===3;
+    }catch(e){ return false; }
+  }
+  function na589YtApply(j){
+    try{
+      var ks=['danbake','world','deepworld'], i, k;
+      for(i=0;i<ks.length;i++){
+        var ch=ks[i], src=j[ch], dst=NA58_YT[ch];
+        if(!dst){ dst=NA58_YT[ch]={label:src.label||ch, channelId:src.channelId||'', items:[]}; }
+        var arr=[];
+        for(k=0;k<src.items.length&&arr.length<12;k++){
+          var it=src.items[k];
+          if(it&&it.id&&it.title){ arr.push({id:String(it.id), title:String(it.title), at:String(it.at||'')}); }
+        }
+        if(arr.length>=3){ dst.items=arr; if(src.label){ dst.label=String(src.label); } if(src.channelId){ dst.channelId=String(src.channelId); } }
+      }
+      return true;
+    }catch(e){ return false; }
+  }
+  function na589YtRefresh(){
+    try{
+      if(!window.fetch||!window.JSON||!document.getElementById('na58-yt')){ return; }
+      fetch(NA589_YT_URL+'?ts='+Date.now(), {mode:'cors', cache:'no-store', credentials:'omit'}).then(function(r){
+        if(!r||!r.ok){ throw new Error('http '+((r&&r.status)||0)); }
+        return r.json();
+      }).then(function(j){
+        try{
+          if(!na589YtOk(j)||!na589YtApply(j)){ NA589_ST.err='bad'; return; }
+          NA589_ST.live=1; NA589_ST.at=String(j.generated_at||''); NA589_ST.n=(NA589_ST.n||0)+1; NA589_ST.err='';
+          var sec=document.getElementById('na58-yt');
+          if(sec){ sec.setAttribute('data-src','yt_pool.json'); sec.setAttribute('data-pool', NA589_ST.at); }
+          na58YtBuild(na58YtHour());
+        }catch(e1){}
+      }).catch(function(err){ try{ NA589_ST.err=String((err&&err.message)||err).slice(0,60); }catch(e2){} });
+    }catch(e){}
+  }
+  window.__na589Diag=function(){
+    try{
+      var yt=document.getElementById('na58-yt');
+      var tabs=document.querySelectorAll('#na-bot-v1 .nb-tab'), a=[], i;
+      for(i=0;i<tabs.length;i++){ a.push(tabs[i].getAttribute('data-pane')); }
+      var on=document.querySelector('#na-bot-v1 .nb-tab.is-on'), pane=document.querySelector('#na-bot-v1 .nb-pane.is-on');
+      var bar=document.getElementById('na52-bar'), br=null;
+      if(bar){ var r=bar.getBoundingClientRect(); br=[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]; }
+      return {ver:'v5.8.9', tabs:a, tabOn:on?on.getAttribute('data-pane'):null, paneOn:pane?pane.getAttribute('data-pane'):null,
+        newsTabs:document.querySelectorAll('#na-bot-v1 .nb-tab[data-pane="news"]').length,
+        newsPane:document.querySelectorAll('#na-bot-v1 .nb-pane[data-pane="news"]').length,
+        yt:{src:yt?yt.getAttribute('data-src'):null, hour:yt?yt.getAttribute('data-h'):null, ids:window.__na58Yt||null,
+          live:NA589_ST.live, at:NA589_ST.at, n:NA589_ST.n, err:NA589_ST.err},
+        bar:{h:br?br[3]:0, r:br, cls:bar?String(bar.className):null, slim:na589Slim(),
+          closed:!!(bar&&bar.__na589Closed), seen:!!(bar&&bar.__na589Seen)}};
+    }catch(e){ return {ver:'v5.8.9'}; }
+  };
   function na588Init(){
     try{ na588Hook(); }catch(e0){}
     try{ na588BbsFix(); }catch(e1){}
@@ -4453,7 +4545,7 @@
         }catch(e){}
       }
       var stmp=document.querySelector('.na588-stamp');
-      return {ver:'v5.8.8', calls:st.calls, kind:st.kind, n:st.n, haptic:st.haptic, canvas:st.canvas, rings:st.rings, plus:st.plus, stamp:st.stamp,
+      return {ver:'v5.8.9', calls:st.calls, kind:st.kind, n:st.n, haptic:st.haptic, canvas:st.canvas, rings:st.rings, plus:st.plus, stamp:st.stamp,
         last:st.last, canvasInfo:window.__na588CanvasInfo||null,
         canvasEl:!!document.getElementById('na588-fx'), ringsEl:document.querySelectorAll('.na588-ring').length,
         plusEl:document.querySelectorAll('.na588-plus').length, stampEl:!!stmp,
@@ -4461,7 +4553,7 @@
         audioTags:document.querySelectorAll('audio, audio source').length,
         bbs:{tables:st.bc.tables, cols:st.bc.cols, tagged:st.bc.tagged, cells:ds.length, lines2:lines2},
         cheerLS:(function(){ try{ return localStorage.getItem(NA588_LS); }catch(e){ return null; } })()};
-    }catch(e){ return {ver:'v5.8.8'}; }
+    }catch(e){ return {ver:'v5.8.9'}; }
   };
 
   function boot(){try{ if(window.__na532){ window.__na532.boot0=Math.round((window.performance&&performance.now)?performance.now():0); } }catch(e){} try{na532SingerOrder();}catch(e){} try{na55SelectOrder();}catch(e){} try{put();}catch(e){} try{buildNq();}catch(e){} try{logoV47();}catch(e){} try{botV48();}catch(e){} try{cdV49();}catch(e){} try{podV49();}catch(e){} try{expandAllV50();}catch(e){} try{shareV50();}catch(e){} try{initVotedV50();}catch(e){} try{plateV51();}catch(e){} try{sideV52();}catch(e){} try{pillKillV52();}catch(e){} try{plateV52();}catch(e){} try{gameV52();}catch(e){} try{shareMoveV52();}catch(e){} try{hotV52();}catch(e){} try{plateV53();}catch(e){} try{sideAccV531();}catch(e){} try{hookV53();}catch(e){} try{na531AjaxHook();}catch(e){} try{na532AlertHook();}catch(e){} try{footerV53();}catch(e){} try{noteV53();}catch(e){} try{fabV53();}catch(e){} try{na55FanHook();}catch(e){} try{na55FanArrive();}catch(e){} try{na55B2tGuard();}catch(e){} try{syncVotedV50();}catch(e){} try{na532Done();}catch(e){} try{na58Pre();}catch(e){} try{na563Head();}catch(e){} try{na56BbsInit();}catch(e){} try{na58After();}catch(e){} try{na581After();}catch(e){} try{na582After();}catch(e){} try{na586After();}catch(e){} try{na588Init();}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},260);}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},900);}catch(e){}}
