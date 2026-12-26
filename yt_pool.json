@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T14:23:48Z",
- "generated_kst": "2026-12-26 23:23 KST",
+ "generated_at": "2026-12-26T14:32:03Z",
+ "generated_kst": "2026-12-26 23:32 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "nQTU2iVjf7Y",
+    "title": "F-15EX Eagle II Lands in Okinawa: 12 Missiles, 29,500 Pounds, Mach 2.5 (4K)",
+    "at": "2026-12-26T14:30:27Z"
+   },
+   {
     "id": "LhMQ8mhw7iI",
     "title": "The Helicopter Couldn't Fly — So Border Patrol Carried Her Down the Mountain",
     "at": "2026-12-26T13:30:35Z"
@@ -126,11 +131,6 @@
     "id": "3ur8LWVJzJE",
     "title": "130 MPH Bodycam Pursuit: The 0.8-Second PIT That Ends a Chase",
     "at": "2026-12-24T00:30:02Z"
-   },
-   {
-    "id": "7LAxnrNAG6M",
-    "title": "990g Laptop, 7 Military Tests: Inside LG gram's War on Weight (4K)",
-    "at": "2026-12-24T00:00:35Z"
    }
   ]
  },
