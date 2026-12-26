@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T16:36:33Z",
- "generated_kst": "2026-12-27 01:36 KST",
+ "generated_at": "2026-12-26T17:31:28Z",
+ "generated_kst": "2026-12-27 02:31 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "Nomla_A1Stw",
+    "title": "TWICE: The Only K-Pop Girl Group on Billboard's 2026 Top Tours — No. 11, $183.9 Million",
+    "at": "2026-12-26T17:30:14Z"
+   },
+   {
     "id": "ihzGEJX10oU",
     "title": "Jaguar vs Caiman: The Underwater Ambush Predator of the Pantanal (4K)",
     "at": "2026-12-26T16:30:10Z"
@@ -126,11 +131,6 @@
     "id": "pCVLloFng7g",
     "title": "B-2 Spirit: The Bomber With No Tail — 21 Built, $2 Billion Each (4K)",
     "at": "2026-12-24T15:20:08Z"
-   },
-   {
-    "id": "M32nHKRZcng",
-    "title": "He Tried to Hide in a Chimney — Then Needed the Cops to Pull Him Out",
-    "at": "2026-12-24T14:45:12Z"
    }
   ]
  },
