@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T23:30:31Z",
- "generated_kst": "2026-12-27 08:30 KST",
+ "generated_at": "2026-12-27T00:56:38Z",
+ "generated_kst": "2026-12-27 09:56 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "p5gIqVpx16c",
+    "title": "B-2 Spirit — The $2 Billion Ghost Bomber",
+    "at": "2026-12-27T00:30:26Z"
+   },
+   {
     "id": "Nomla_A1Stw",
     "title": "TWICE: The Only K-Pop Girl Group on Billboard's 2026 Top Tours — No. 11, $183.9 Million",
     "at": "2026-12-26T17:30:14Z"
@@ -126,11 +131,6 @@
     "id": "cKqVNHvTpkU",
     "title": "2026: We Went Back to the Moon — NASA's Year in Review (4K)",
     "at": "2026-12-24T15:50:06Z"
-   },
-   {
-    "id": "pCVLloFng7g",
-    "title": "B-2 Spirit: The Bomber With No Tail — 21 Built, $2 Billion Each (4K)",
-    "at": "2026-12-24T15:20:08Z"
    }
   ]
  },
