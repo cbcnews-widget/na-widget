@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T15:33:23Z",
- "generated_kst": "2026-12-28 00:33 KST",
+ "generated_at": "2026-12-27T16:37:06Z",
+ "generated_kst": "2026-12-28 01:37 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "cQNFNWq6jLY",
+    "title": "Stray Kids: First K-Pop Act to Rule Billboard's Year-End Album Sales Chart (4K)",
+    "at": "2026-12-27T16:30:26Z"
+   },
+   {
     "id": "fOb4ajwrQ6I",
     "title": "31 People on One Boat — CBP's Overnight Intercept Off San Diego",
     "at": "2026-12-27T15:30:05Z"
@@ -126,11 +131,6 @@
     "id": "OWgRH3xeYQI",
     "title": "Born From Asthma — The Leica That Put Photography in One Hand (1925) (4K)",
     "at": "2026-12-26T00:00:05Z"
-   },
-   {
-    "id": "rZVXbiq5v2c",
-    "title": "Voyager 1: A Letter Beyond the Solar System",
-    "at": "2026-12-25T13:00:20Z"
    }
   ]
  },
