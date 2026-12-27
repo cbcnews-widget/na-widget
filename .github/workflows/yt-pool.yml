@@ -3,6 +3,14 @@ name: yt-pool-refresh
 # v5.8.9 — CBC 3채널 화보 '최신작 3편' 자동 갱신 (네티즌 어워즈 widget.js)
 # 매시 7분(UTC) = 매시 정각+7분(KST) → 3채널 YouTube RSS 를 읽어 루트 yt_pool.json 을 커밋한다.
 # widget.js 는 로드 시·매시 정각에 https://cbcnews-widget.github.io/na-widget/yt_pool.json 을 fetch 해 화보를 교체(실패 시 내장 스냅샷 폴백).
+#
+# 2026-12-27 보강 (무음·재시도):
+#   - 채널별 RSS fetch 재시도 3회 (지수 백오프 2s → 5s → 10s, 총 최대 4회 시도).
+#   - 전체/부분 실패가 YouTube RSS 일시 장애(HTTP 5xx·429 / 네트워크 타임아웃)이면
+#     기존 yt_pool.json 을 1바이트도 건드리지 않고 skip 안내 로그만 남긴 채 exit 0 (실패 알림 메일 0통).
+#   - git diff 가 없으면 commit/push 없이 조용히 종료.
+#   - 코드/구문 오류·RSS XML 파싱 실패·응답 항목 부족·파일 쓰기/JSON 검증 실패 등 비정상 상황은
+#     기존처럼 exit 1 로 실패 처리(로그에 [ERROR] 명시).
 
 on:
   schedule:
@@ -27,9 +35,16 @@ jobs:
         run: |
           python3 - <<'PYEOF'
           import json
+          import os
+          import socket
+          import sys
+          import time
+          import traceback
+          import urllib.error
           import urllib.request
           import xml.etree.ElementTree as ET
           from datetime import datetime, timedelta, timezone
+          from pathlib import Path
 
           CH = [
               ("danbake", "단박 CBC", "UCjkoqtVO-bu-OKBAJSMG5Ow"),
@@ -39,16 +54,55 @@ jobs:
           NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
           PER_CH = 12
           KST = timezone(timedelta(hours=9))
+          OUT = Path("yt_pool.json")
+          STATUS_FILE = Path(os.environ.get("RUNNER_TEMP") or ".") / "yt_pool_status.txt"
+          RETRY_DELAYS = [2, 5, 10]  # 최초 1회 + 재시도 3회 (2s → 5s → 10s)
 
-          def fetch(cid):
+
+          class TransientRSSError(Exception):
+              """YouTube RSS 일시 장애(HTTP 5xx·429 / 타임아웃 / 네트워크 오류) — 재시도 후에도 실패한 경우."""
+
+
+          def is_transient(exc):
+              if isinstance(exc, urllib.error.HTTPError):
+                  return exc.code >= 500 or exc.code == 429
+              return isinstance(exc, (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, OSError))
+
+
+          def fetch_once(cid):
               url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + cid
-
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (na-widget yt-pool refresh)"})
               with urllib.request.urlopen(req, timeout=30) as r:
                   return r.read()
 
+
+          def fetch_with_retry(key, cid):
+              attempts = [0] + RETRY_DELAYS
+              last = None
+              for i, delay in enumerate(attempts):
+                  if delay:
+                      print("[retry] %s: %.0fs 뒤 재시도 %d/%d" % (key, delay, i, len(RETRY_DELAYS)), flush=True)
+                      time.sleep(delay)
+                  try:
+                      raw = fetch_once(cid)
+                      if i:
+                          print("[retry] %s: %d번째 시도에 성공" % (key, i + 1), flush=True)
+                      return raw
+                  except Exception as e:
+                      last = e
+                      transient = is_transient(e)
+                      print("[fetch] %s: 시도 %d/%d 실패 — %s: %s (transient=%s)" % (
+                          key, i + 1, len(attempts), type(e).__name__, e, transient), flush=True)
+                      if not transient:
+                          raise
+              raise TransientRSSError("%s: %s: %s" % (key, type(last).__name__, last))
+
+
           def parse(raw):
-              root = ET.fromstring(raw)
+              try:
+                  root = ET.fromstring(raw)
+              except ET.ParseError as e:
+                  raise RuntimeError("RSS XML 파싱 실패(비정상 응답 본문): %s" % e)
               items = []
               for e in root.findall("a:entry", NS):
                   vid = (e.findtext("yt:videoId", "", NS) or "").strip()
@@ -66,38 +120,82 @@ jobs:
                       break
               return items
 
-          doc = {}
-          for key, label, cid in CH:
-              items = parse(fetch(cid))
-              if len(items) < 3:
-                  raise SystemExit("too few items for %s: %d" % (key, len(items)))
-              doc[key] = {"label": label, "channelId": cid, "items": items}
 
-          now = datetime.now(timezone.utc)
+          def write_status(text):
+              try:
+                  STATUS_FILE.write_text(text, encoding="utf-8")
+              except Exception as e:
+                  print("[warn] status file write failed: %s: %s" % (type(e).__name__, e), flush=True)
 
-          payload = {
-              "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "generated_kst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M") + " KST",
-              "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
-          }
-          payload.update(doc)
-          with open("yt_pool.json", "w", encoding="utf-8") as f:
-              f.write(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
-          print("yt_pool.json written:", {k: len(doc[k]["items"]) for k in doc})
-          for k in ("danbake", "world", "deepworld"):
-              print(" ", k, doc[k]["items"][0]["id"], doc[k]["items"][0]["at"], doc[k]["items"][0]["title"][:60])
+
+          def main():
+              doc = {}
+              transient_failed = []
+              for key, label, cid in CH:
+                  try:
+                      raw = fetch_with_retry(key, cid)
+                  except TransientRSSError as e:
+                      print("[skip] %s: YouTube RSS 일시 장애 — %s" % (key, e), flush=True)
+                      transient_failed.append(key)
+                      continue
+                  items = parse(raw)
+                  if len(items) < 3:
+                      raise RuntimeError("too few items for %s: %d" % (key, len(items)))
+                  doc[key] = {"label": label, "channelId": cid, "items": items}
+
+              if transient_failed:
+                  print("[SKIP] YouTube RSS 일시 장애 (%s) — 기존 yt_pool.json 을 수정하지 않고 유지한 채 종료합니다 (exit 0)." % ", ".join(transient_failed), flush=True)
+                  write_status("skip-transient\n")
+                  return 0
+
+              now = datetime.now(timezone.utc)
+              payload = {
+                  "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "generated_kst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M") + " KST",
+                  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
+              }
+              payload.update(doc)
+              text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+              json.loads(text)  # 직렬화 결과 자체 검증(손상 시 예외 → exit 1)
+              tmp = OUT.with_name(OUT.name + ".tmp")
+              tmp.write_text(text, encoding="utf-8")
+              back = json.loads(tmp.read_text(encoding="utf-8"))
+              for k, _, _ in CH:
+                  if len(back.get(k, {}).get("items", [])) < 3:
+                      raise RuntimeError("JSON 검증 실패: %s 항목 부족" % k)
+              tmp.replace(OUT)
+              write_status("ok\n")
+
+              print("yt_pool.json written:", {k: len(doc[k]["items"]) for k in doc})
+              for k in ("danbake", "world", "deepworld"):
+                  print(" ", k, doc[k]["items"][0]["id"], doc[k]["items"][0]["at"], doc[k]["items"][0]["title"][:60])
+              return 0
+
+
+          if __name__ == "__main__":
+              try:
+                  sys.exit(main())
+              except SystemExit:
+                  raise
+              except Exception:
+                  traceback.print_exc()
+                  print("[ERROR] yt_pool.json 갱신 중 비정상 오류 — 기존 파일은 수정하지 않았습니다 (exit 1).", flush=True)
+                  sys.exit(1)
           PYEOF
 
       - name: Commit yt_pool.json if changed
         run: |
+          STATUS="$(cat "${RUNNER_TEMP:-.}/yt_pool_status.txt" 2>/dev/null | tr -d '[:space:]' || true)"
+          if [ "$STATUS" = "skip-transient" ]; then
+            echo "YouTube RSS 일시 장애 — skip (기존 yt_pool.json 유지, commit/push 없음)."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add yt_pool.json
           if git diff --cached --quiet; then
-            echo "yt_pool.json unchanged"
-          else
-            git commit -m "chore(yt-pool): YouTube RSS 자동 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            echo "yt_pool.json unchanged — nothing to commit."
+            exit 0
           fi
-
-
+          git commit -m "chore(yt-pool): YouTube RSS 자동 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
