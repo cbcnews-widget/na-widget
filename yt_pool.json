@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T00:56:38Z",
- "generated_kst": "2026-12-27 09:56 KST",
+ "generated_at": "2026-12-27T01:56:13Z",
+ "generated_kst": "2026-12-27 10:56 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "CNqMF0tOkQo",
+    "title": "Israel Strikes Hezbollah's Military Chief Near Beirut | CGN #shorts",
+    "at": "2026-12-27T01:39:04Z"
+   },
+   {
     "id": "zLMppJOd01c",
     "title": "One Shot: Carrier Strike Group vs Nuclear Submarine — The One-Shot Rule | CGN Global Deep Dive",
     "at": "2026-12-26T09:00:30Z"
@@ -192,11 +197,6 @@
     "id": "a-GJTJRh8IY",
     "title": "Unidentified Drone Strike in Iraq Kills 1 Iraqi, 3 Iranians | CGN #shorts",
     "at": "2026-12-22T16:54:04Z"
-   },
-   {
-    "id": "jBPQi7uzU6Q",
-    "title": "India Coal Mine Disaster: 58 Missing, 36 Bodies Recovered as Families Protest Delays | CGN #shorts",
-    "at": "2026-12-22T16:24:24Z"
    }
   ]
  }
