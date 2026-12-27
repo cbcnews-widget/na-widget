@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T02:48:20Z",
- "generated_kst": "2026-12-27 11:48 KST",
+ "generated_at": "2026-12-27T08:43:46Z",
+ "generated_kst": "2026-12-27 17:43 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "K5Q3FFVFGOk",
+    "title": "Mariana Trench — 10,984 m Into the Abyss",
+    "at": "2026-12-27T03:00:07Z"
+   },
+   {
     "id": "p5gIqVpx16c",
     "title": "B-2 Spirit — The $2 Billion Ghost Bomber",
     "at": "2026-12-27T00:30:26Z"
@@ -126,11 +131,6 @@
     "id": "HlsZQzquU4Y",
     "title": "One Way Only — The Rolex Submariner Was Built to Bring a Diver Home Alive (1953) (4K)",
     "at": "2026-12-25T00:00:16Z"
-   },
-   {
-    "id": "cKqVNHvTpkU",
-    "title": "2026: We Went Back to the Moon — NASA's Year in Review (4K)",
-    "at": "2026-12-24T15:50:06Z"
    }
   ]
  },
