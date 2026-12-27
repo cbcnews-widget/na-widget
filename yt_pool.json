@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T12:48:30Z",
- "generated_kst": "2026-12-27 21:48 KST",
+ "generated_at": "2026-12-27T13:46:21Z",
+ "generated_kst": "2026-12-27 22:46 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "jiuhjcJm0D4",
+    "title": "The First Road Trip in History Was a Secret — Bertha Benz, 1888 (4K)",
+    "at": "2026-12-27T13:30:28Z"
+   },
+   {
     "id": "K5Q3FFVFGOk",
     "title": "Mariana Trench — 10,984 m Into the Abyss",
     "at": "2026-12-27T03:00:07Z"
@@ -126,11 +131,6 @@
     "id": "rvfxWrXGrns",
     "title": "Concorde: The 3.5-Hour Dream That Vanished",
     "at": "2026-12-25T07:00:13Z"
-   },
-   {
-    "id": "HlsZQzquU4Y",
-    "title": "One Way Only — The Rolex Submariner Was Built to Bring a Diver Home Alive (1953) (4K)",
-    "at": "2026-12-25T00:00:16Z"
    }
   ]
  },
