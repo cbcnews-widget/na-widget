@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T13:46:21Z",
- "generated_kst": "2026-12-27 22:46 KST",
+ "generated_at": "2026-12-27T14:34:46Z",
+ "generated_kst": "2026-12-27 23:34 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "yebepbcALXc",
+    "title": "The $13,500 Bag Was Born on a Plane — Hermès Birkin, 1984 (4K)",
+    "at": "2026-12-27T14:30:20Z"
+   },
+   {
     "id": "jiuhjcJm0D4",
     "title": "The First Road Trip in History Was a Secret — Bertha Benz, 1888 (4K)",
     "at": "2026-12-27T13:30:28Z"
@@ -126,11 +131,6 @@
     "id": "71WI4VNJDb0",
     "title": "Hoover Dam: Concrete That Changed the Desert",
     "at": "2026-12-25T10:00:00Z"
-   },
-   {
-    "id": "rvfxWrXGrns",
-    "title": "Concorde: The 3.5-Hour Dream That Vanished",
-    "at": "2026-12-25T07:00:13Z"
    }
   ]
  },
