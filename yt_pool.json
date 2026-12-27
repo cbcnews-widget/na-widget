@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T14:34:46Z",
- "generated_kst": "2026-12-27 23:34 KST",
+ "generated_at": "2026-12-27T15:33:23Z",
+ "generated_kst": "2026-12-28 00:33 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "fOb4ajwrQ6I",
+    "title": "31 People on One Boat — CBP's Overnight Intercept Off San Diego",
+    "at": "2026-12-27T15:30:05Z"
+   },
+   {
     "id": "yebepbcALXc",
     "title": "The $13,500 Bag Was Born on a Plane — Hermès Birkin, 1984 (4K)",
     "at": "2026-12-27T14:30:20Z"
@@ -126,11 +131,6 @@
     "id": "rZVXbiq5v2c",
     "title": "Voyager 1: A Letter Beyond the Solar System",
     "at": "2026-12-25T13:00:20Z"
-   },
-   {
-    "id": "71WI4VNJDb0",
-    "title": "Hoover Dam: Concrete That Changed the Desert",
-    "at": "2026-12-25T10:00:00Z"
    }
   ]
  },
