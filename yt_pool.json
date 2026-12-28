@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-28T20:40:49Z",
- "generated_kst": "2026-12-29 05:40 KST",
+ "generated_at": "2026-12-28T21:39:54Z",
+ "generated_kst": "2026-12-29 06:39 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "j_r-Hb84H9k",
+    "title": "[단박에 속보] 푸틴 “핀란드 영공 침범 미사일은 러시아제 Kh-101…기술적 결함” #shorts",
+    "at": "2026-12-28T21:36:34Z"
+   },
    {
     "id": "CLtw_A2z9cM",
     "title": "[단박에 속보] 엔비디아 칩 서버 576대 불법 이전 혐의…싱가포르, 메가스피드 기소 #shorts",
@@ -60,11 +65,6 @@
     "id": "T4Wq-xSvbvg",
     "title": "12월의 베스트 스타 TOP 10 — 한 표가 순위를 바꿨다 | 네티즌 어워즈 스타 매거진 EP.01",
     "at": "2026-12-25T12:30:25Z"
-   },
-   {
-    "id": "M9mB_RFF_QQ",
-    "title": "김희애, 23살 연하 노상현에 빠졌다…JTBC '골드디거' 1월 23일 첫 방송 #shorts",
-    "at": "2026-12-25T10:30:16Z"
    }
   ]
  },
@@ -139,6 +139,16 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "ywFUykdZxTc",
+    "title": "BREAKING: Cuba Severs Diplomatic Ties With U.S. After Strike, Expels Diplomats #shorts",
+    "at": "2026-12-28T21:04:39Z"
+   },
+   {
+    "id": "cpAvQxn4BlQ",
+    "title": "BREAKING: Putin Admits Russian Kh-101 Missile Violated Finland Airspace #shorts",
+    "at": "2026-12-28T20:58:46Z"
+   },
+   {
     "id": "NAxyup9a0fA",
     "title": "BREAKING: UK 'Concerned' Over U.S. Strike on Cuba, Urges Respect for International Law #shorts",
     "at": "2026-12-28T14:51:31Z"
@@ -187,16 +197,6 @@
     "id": "3bFusoVSSRY",
     "title": "Ukraine-Russia 48-Hour Christmas Ceasefire Begins After 16 Killed | CGN #shorts",
     "at": "2026-12-23T21:19:42Z"
-   },
-   {
-    "id": "u_bT2W3rRB4",
-    "title": "Drones Hit Three Oil Tankers Off Iraq's Basra Port | CGN #shorts",
-    "at": "2026-12-23T20:30:00Z"
-   },
-   {
-    "id": "N8sr9fwm9rQ",
-    "title": "Finland Shoots Down Unknown Object From East — First Since WWII | CGN #shorts",
-    "at": "2026-12-23T17:00:36Z"
    }
   ]
  }
