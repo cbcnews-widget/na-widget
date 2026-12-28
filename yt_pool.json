@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-28T14:05:09Z",
- "generated_kst": "2026-12-28 23:05 KST",
+ "generated_at": "2026-12-28T14:55:48Z",
+ "generated_kst": "2026-12-28 23:55 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "CLtw_A2z9cM",
+    "title": "[단박에 속보] 엔비디아 칩 서버 576대 불법 이전 혐의…싱가포르, 메가스피드 기소 #shorts",
+    "at": "2026-12-28T14:46:23Z"
+   },
    {
     "id": "zD7H4s2wpF8",
     "title": "[단박에 속보] 트럼프 “쿠바 정밀 공습 완전히 성공”…아바나 드론·미사일 기지 타격 #shorts",
@@ -60,11 +65,6 @@
     "id": "M9mB_RFF_QQ",
     "title": "김희애, 23살 연하 노상현에 빠졌다…JTBC '골드디거' 1월 23일 첫 방송 #shorts",
     "at": "2026-12-25T10:30:16Z"
-   },
-   {
-    "id": "HDO2G1LsWpE",
-    "title": "문상민, KBS 연기대상 3년 연속 MC…'은애하는 도적님아' 로코대군 #shorts",
-    "at": "2026-12-25T08:30:11Z"
    }
   ]
  },
@@ -139,6 +139,16 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "NAxyup9a0fA",
+    "title": "BREAKING: UK 'Concerned' Over U.S. Strike on Cuba, Urges Respect for International Law #shorts",
+    "at": "2026-12-28T14:51:31Z"
+   },
+   {
+    "id": "A3Ija75teaA",
+    "title": "BREAKING: Singapore Charges Megaspeed Over $162M Nvidia Chip Server Transfer #shorts",
+    "at": "2026-12-28T14:49:21Z"
+   },
+   {
     "id": "P2J9419mBF0",
     "title": "BREAKING: Trump Says U.S. Strike Destroyed Cuba Drone & Missile Sites in Havana #shorts",
     "at": "2026-12-28T08:15:06Z"
@@ -187,16 +197,6 @@
     "id": "N8sr9fwm9rQ",
     "title": "Finland Shoots Down Unknown Object From East — First Since WWII | CGN #shorts",
     "at": "2026-12-23T17:00:36Z"
-   },
-   {
-    "id": "Epe5LxzhUWU",
-    "title": "Russia Kills at Least 14 Hours Before Christmas Ceasefire | CGN #shorts",
-    "at": "2026-12-23T11:20:15Z"
-   },
-   {
-    "id": "mIyaZ3U-l1A",
-    "title": "Yemen Strike Kills 17 as Houthis and Government Trade Blame | CGN #shorts",
-    "at": "2026-12-22T17:30:59Z"
    }
   ]
  }
