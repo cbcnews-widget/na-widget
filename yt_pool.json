@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-28T03:57:08Z",
- "generated_kst": "2026-12-28 12:57 KST",
+ "generated_at": "2026-12-28T08:59:50Z",
+ "generated_kst": "2026-12-28 17:59 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "zD7H4s2wpF8",
+    "title": "[단박에 속보] 트럼프 “쿠바 정밀 공습 완전히 성공”…아바나 드론·미사일 기지 타격 #shorts",
+    "at": "2026-12-28T08:24:34Z"
+   },
    {
     "id": "v3Y5RYByE2s",
     "title": "[속보] 트럼프 \"대중 반도체 수출통제법 서명 안 해\"…코스피 1.4%↓ 하락 출발 #shorts",
@@ -60,11 +65,6 @@
     "id": "HDO2G1LsWpE",
     "title": "문상민, KBS 연기대상 3년 연속 MC…'은애하는 도적님아' 로코대군 #shorts",
     "at": "2026-12-25T08:30:11Z"
-   },
-   {
-    "id": "IcrnBSrYBGo",
-    "title": "엔하이픈 성훈, 빌보드 핫100 93위…26일 나고야 돔 투어 시동 #shorts",
-    "at": "2026-12-25T04:25:18Z"
    }
   ]
  },
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "P2J9419mBF0",
+    "title": "BREAKING: Trump Says U.S. Strike Destroyed Cuba Drone & Missile Sites in Havana #shorts",
+    "at": "2026-12-28T08:15:06Z"
+   },
+   {
     "id": "CNqMF0tOkQo",
     "title": "Israel Strikes Hezbollah's Military Chief Near Beirut | CGN #shorts",
     "at": "2026-12-27T01:39:04Z"
@@ -192,11 +197,6 @@
     "id": "mIyaZ3U-l1A",
     "title": "Yemen Strike Kills 17 as Houthis and Government Trade Blame | CGN #shorts",
     "at": "2026-12-22T17:30:59Z"
-   },
-   {
-    "id": "a-GJTJRh8IY",
-    "title": "Unidentified Drone Strike in Iraq Kills 1 Iraqi, 3 Iranians | CGN #shorts",
-    "at": "2026-12-22T16:54:04Z"
    }
   ]
  }
