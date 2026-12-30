@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T15:49:41Z",
- "generated_kst": "2026-12-31 00:49 KST",
+ "generated_at": "2026-12-30T16:46:18Z",
+ "generated_kst": "2026-12-31 01:46 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "szJwqfH0Cq4",
+    "title": "Lim Jiyeon: One Body, Two Souls — 'My Royal Nemesis' and the SBS Grand Prize (4K)",
+    "at": "2026-12-30T16:30:28Z"
+   },
+   {
     "id": "5I0mNF9GHHI",
     "title": "The Wristwatch Was Born for a Pilot — Cartier's Santos, 1904 (4K)",
     "at": "2026-12-30T14:30:08Z"
@@ -126,11 +131,6 @@
     "id": "K5Q3FFVFGOk",
     "title": "Mariana Trench — 10,984 m Into the Abyss",
     "at": "2026-12-27T03:00:07Z"
-   },
-   {
-    "id": "p5gIqVpx16c",
-    "title": "B-2 Spirit — The $2 Billion Ghost Bomber",
-    "at": "2026-12-27T00:30:26Z"
    }
   ]
  },
