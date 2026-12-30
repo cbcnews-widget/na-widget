@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T20:44:15Z",
- "generated_kst": "2026-12-31 05:44 KST",
+ "generated_at": "2026-12-30T21:40:25Z",
+ "generated_kst": "2026-12-31 06:40 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "x4d-Eka7Bdc",
+    "title": "Fed Minutes: Almost All Back Further Rate Hikes, Some Weighed 50bp | CGN #shorts",
+    "at": "2026-12-30T21:07:32Z"
+   },
+   {
     "id": "cUUaO682GVY",
     "title": "BREAKING: Türkiye Says Russian S-400 Systems Have Left the Country, Opening F-35 Path #shorts",
     "at": "2026-12-30T09:42:52Z"
@@ -192,11 +197,6 @@
     "id": "Cb-APdCdZQc",
     "title": "Turkiye Begins Relinquishing Russian S-400s in Bid for F-35s | CGN #shorts",
     "at": "2026-12-24T12:00:15Z"
-   },
-   {
-    "id": "cWsdhlwNNcE",
-    "title": "Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report",
-    "at": "2026-12-24T08:09:27Z"
    }
   ]
  }
