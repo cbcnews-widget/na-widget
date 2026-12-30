@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-30T08:56:35Z",
- "generated_kst": "2026-12-30 17:56 KST",
+ "generated_at": "2026-12-30T09:50:30Z",
+ "generated_kst": "2026-12-30 18:50 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "q68Sdn9Ji3U",
+    "title": "[단박에 속보] 튀르키예, 러시아제 S-400 국외 반출 공식 발표…F-35 재도입 길 열리나 #shorts",
+    "at": "2026-12-30T09:05:04Z"
+   },
    {
     "id": "7-PUv6eEq5c",
     "title": "[단박에 속보] 새해 휴전 앞두고 러시아, 키이우 탄도미사일·드론 공습…최소 1명 사망 #shorts",
@@ -60,11 +65,6 @@
     "id": "_ERyaNpSZdQ",
     "title": "송강, 환갑 킬러가 20대로…웹툰 원작 '킬러 배드로' 주인공 #shorts",
     "at": "2026-12-26T04:20:07Z"
-   },
-   {
-    "id": "EJmAG030uTY",
-    "title": "남주혁, 소원 들어주는 앱에 빠졌다…디즈니+ '코드' 상반기 공개 #shorts",
-    "at": "2026-12-26T02:20:01Z"
    }
   ]
  },
@@ -72,6 +72,11 @@
   "label": "월드 CBC",
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
+   {
+    "id": "FB43Druky7k",
+    "title": "Kim Jiwon: Doctor X's Kye Su-jeong — 19.5% and an SBS Grand Prize Nomination (4K)",
+    "at": "2026-12-30T09:30:16Z"
+   },
    {
     "id": "FEI22kM-OzI",
     "title": "Navy EOD: The Robot Goes In First — Explosive Ordnance Disposal Group One (4K)",
@@ -126,11 +131,6 @@
     "id": "z80_MDEpwnQ",
     "title": "Inside a Marine Courtroom: The Mock Trial at Camp Lejeune That Trains Trial Counsel",
     "at": "2026-12-26T15:30:36Z"
-   },
-   {
-    "id": "nQTU2iVjf7Y",
-    "title": "F-15EX Eagle II Lands in Okinawa: 12 Missiles, 29,500 Pounds, Mach 2.5 (4K)",
-    "at": "2026-12-26T14:30:27Z"
    }
   ]
  },
@@ -138,6 +138,11 @@
   "label": "CGN",
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
+   {
+    "id": "cUUaO682GVY",
+    "title": "BREAKING: Türkiye Says Russian S-400 Systems Have Left the Country, Opening F-35 Path #shorts",
+    "at": "2026-12-30T09:42:52Z"
+   },
    {
     "id": "odab1PHZ3VU",
     "title": "[Breaking] Russia Strikes Kyiv with Missiles & Drones Hours Before New Year Ceasefire #shorts",
@@ -192,11 +197,6 @@
     "id": "cWsdhlwNNcE",
     "title": "Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report",
     "at": "2026-12-24T08:09:27Z"
-   },
-   {
-    "id": "WYrFehmIcgM",
-    "title": "Saudi Forces Down Houthi Missile, 4 Drones; Houthis Claim Energy Hits | CGN #shorts",
-    "at": "2026-12-24T04:57:00Z"
    }
   ]
  }
