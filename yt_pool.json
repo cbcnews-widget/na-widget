@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T11:42:33Z",
- "generated_kst": "2026-12-30 20:42 KST",
+ "generated_at": "2026-12-30T12:53:48Z",
+ "generated_kst": "2026-12-30 21:53 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "q1yM8-mcFlM",
+    "title": "Stolen Ferrari at 100+ MPH: Hidden Under Tarps in a Florida Backyard — Bodycam (4K)",
+    "at": "2026-12-30T12:30:03Z"
+   },
+   {
     "id": "FB43Druky7k",
     "title": "Kim Jiwon: Doctor X's Kye Su-jeong — 19.5% and an SBS Grand Prize Nomination (4K)",
     "at": "2026-12-30T09:30:16Z"
@@ -126,11 +131,6 @@
     "id": "ihzGEJX10oU",
     "title": "Jaguar vs Caiman: The Underwater Ambush Predator of the Pantanal (4K)",
     "at": "2026-12-26T16:30:10Z"
-   },
-   {
-    "id": "z80_MDEpwnQ",
-    "title": "Inside a Marine Courtroom: The Mock Trial at Camp Lejeune That Trains Trial Counsel",
-    "at": "2026-12-26T15:30:36Z"
    }
   ]
  },
