@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T00:56:52Z",
- "generated_kst": "2026-12-30 09:56 KST",
+ "generated_at": "2026-12-30T01:58:42Z",
+ "generated_kst": "2026-12-30 10:58 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "FEI22kM-OzI",
+    "title": "Navy EOD: The Robot Goes In First — Explosive Ordnance Disposal Group One (4K)",
+    "at": "2026-12-30T01:30:38Z"
+   },
+   {
     "id": "A_kIar8KjNY",
     "title": "Voyager 1 — One Light-Day: The Farthest Machine Ever Built",
     "at": "2026-12-30T00:30:08Z"
@@ -126,11 +131,6 @@
     "id": "nQTU2iVjf7Y",
     "title": "F-15EX Eagle II Lands in Okinawa: 12 Missiles, 29,500 Pounds, Mach 2.5 (4K)",
     "at": "2026-12-26T14:30:27Z"
-   },
-   {
-    "id": "LhMQ8mhw7iI",
-    "title": "The Helicopter Couldn't Fly — So Border Patrol Carried Her Down the Mountain",
-    "at": "2026-12-26T13:30:35Z"
    }
   ]
  },
