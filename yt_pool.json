@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T12:53:48Z",
- "generated_kst": "2026-12-30 21:53 KST",
+ "generated_at": "2026-12-30T13:58:16Z",
+ "generated_kst": "2026-12-30 22:58 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "EpPgeZJnYsU",
+    "title": "Rolls-Royce Was Built by an Electric Crane Maker — The Midland Hotel, 1904 (4K)",
+    "at": "2026-12-30T13:30:02Z"
+   },
+   {
     "id": "q1yM8-mcFlM",
     "title": "Stolen Ferrari at 100+ MPH: Hidden Under Tarps in a Florida Backyard — Bodycam (4K)",
     "at": "2026-12-30T12:30:03Z"
@@ -126,11 +131,6 @@
     "id": "Nomla_A1Stw",
     "title": "TWICE: The Only K-Pop Girl Group on Billboard's 2026 Top Tours — No. 11, $183.9 Million",
     "at": "2026-12-26T17:30:14Z"
-   },
-   {
-    "id": "ihzGEJX10oU",
-    "title": "Jaguar vs Caiman: The Underwater Ambush Predator of the Pantanal (4K)",
-    "at": "2026-12-26T16:30:10Z"
    }
   ]
  },
