@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T13:58:26Z",
- "generated_kst": "2026-12-31 22:58 KST",
+ "generated_at": "2026-12-31T14:52:47Z",
+ "generated_kst": "2026-12-31 23:52 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "uFAw9JuxzHM",
+    "title": "The Logo Cost $35 — Nike's Swoosh, 1971 (4K)",
+    "at": "2026-12-31T14:30:03Z"
+   },
+   {
     "id": "Ds-A8HihNKs",
     "title": "He Cut the Lid Flat — Louis Vuitton, 1854 (4K)",
     "at": "2026-12-31T13:30:31Z"
@@ -126,11 +131,6 @@
     "id": "A_kIar8KjNY",
     "title": "Voyager 1 — One Light-Day: The Farthest Machine Ever Built",
     "at": "2026-12-30T00:30:08Z"
-   },
-   {
-    "id": "cQNFNWq6jLY",
-    "title": "Stray Kids: First K-Pop Act to Rule Billboard's Year-End Album Sales Chart (4K)",
-    "at": "2026-12-27T16:30:26Z"
    }
   ]
  },
@@ -138,11 +138,6 @@
   "label": "CGN",
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
-   {
-    "id": "x4d-Eka7Bdc",
-    "title": "Fed Minutes: Almost All Back Further Rate Hikes, Some Weighed 50bp | CGN #shorts",
-    "at": "2026-12-30T21:07:32Z"
-   },
    {
     "id": "cUUaO682GVY",
     "title": "BREAKING: Türkiye Says Russian S-400 Systems Have Left the Country, Opening F-35 Path #shorts",
@@ -197,6 +192,11 @@
     "id": "Cb-APdCdZQc",
     "title": "Turkiye Begins Relinquishing Russian S-400s in Bid for F-35s | CGN #shorts",
     "at": "2026-12-24T12:00:15Z"
+   },
+   {
+    "id": "cWsdhlwNNcE",
+    "title": "Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report",
+    "at": "2026-12-24T08:09:27Z"
    }
   ]
  }
