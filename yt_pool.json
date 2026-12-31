@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-31T11:44:10Z",
- "generated_kst": "2026-12-31 20:44 KST",
+ "generated_at": "2026-12-31T12:53:16Z",
+ "generated_kst": "2026-12-31 21:53 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "ZUp0nUHwFk4",
+    "title": "그날이 오면 — 심훈, 1930 | 별밤 책방 감성 B컷 ③ · DJ 정윤슬",
+    "at": "2026-12-31T12:30:24Z"
+   },
    {
     "id": "uUNiQKj70wo",
     "title": "허리케인 헌터 — 태풍의 눈으로 들어가는 유일한 비행기 | 2027 슈퍼 태풍 전망 | 보이지 않던 세상",
@@ -60,11 +65,6 @@
     "id": "CLtw_A2z9cM",
     "title": "[단박에 속보] 엔비디아 칩 서버 576대 불법 이전 혐의…싱가포르, 메가스피드 기소 #shorts",
     "at": "2026-12-28T14:46:23Z"
-   },
-   {
-    "id": "zD7H4s2wpF8",
-    "title": "[단박에 속보] 트럼프 “쿠바 정밀 공습 완전히 성공”…아바나 드론·미사일 기지 타격 #shorts",
-    "at": "2026-12-28T08:24:34Z"
    }
   ]
  },
@@ -72,6 +72,11 @@
   "label": "월드 CBC",
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
+   {
+    "id": "bekwoKAalBw",
+    "title": "A Stolen Mazda at 70 MPH: Two Rolls Into a Ditch — Florida Bodycam (4K)",
+    "at": "2026-12-31T12:30:04Z"
+   },
    {
     "id": "fN74sSxPG70",
     "title": "2026 in Hardware: LCAC, USS Idaho, Artemis II, Reaper — DVIDS 4K Year in Review",
@@ -126,11 +131,6 @@
     "id": "fOb4ajwrQ6I",
     "title": "31 People on One Boat — CBP's Overnight Intercept Off San Diego",
     "at": "2026-12-27T15:30:05Z"
-   },
-   {
-    "id": "yebepbcALXc",
-    "title": "The $13,500 Bag Was Born on a Plane — Hermès Birkin, 1984 (4K)",
-    "at": "2026-12-27T14:30:20Z"
    }
   ]
  },
