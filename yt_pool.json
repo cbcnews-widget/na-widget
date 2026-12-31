@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-31T18:45:56Z",
- "generated_kst": "2027-01-01 03:45 KST",
+ "generated_at": "2026-12-31T19:43:45Z",
+ "generated_kst": "2027-01-01 04:43 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "ZcK24R5zu6I",
+    "title": "[단박에 속보] 트럼프, 정제동 수입에 15% 관세…2027년 1월 1일 0시 1분 EST 발효 예정, 2028년엔 30% #shorts",
+    "at": "2026-12-31T19:25:56Z"
+   },
    {
     "id": "ZUp0nUHwFk4",
     "title": "그날이 오면 — 심훈, 1930 | 별밤 책방 감성 B컷 ③ · DJ 정윤슬",
@@ -60,11 +65,6 @@
     "id": "j_r-Hb84H9k",
     "title": "[단박에 속보] 푸틴 “핀란드 영공 침범 미사일은 러시아제 Kh-101…기술적 결함” #shorts",
     "at": "2026-12-28T21:36:34Z"
-   },
-   {
-    "id": "CLtw_A2z9cM",
-    "title": "[단박에 속보] 엔비디아 칩 서버 576대 불법 이전 혐의…싱가포르, 메가스피드 기소 #shorts",
-    "at": "2026-12-28T14:46:23Z"
    }
   ]
  },
