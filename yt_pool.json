@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-31T01:58:00Z",
- "generated_kst": "2026-12-31 10:58 KST",
+ "generated_at": "2026-12-31T02:51:13Z",
+ "generated_kst": "2026-12-31 11:51 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "j2y384TthhU",
+    "title": "오늘 밤 SBS 연기대상…김지원·임지연·소지섭·장나라, 대상 4인 전쟁 #shorts",
+    "at": "2026-12-31T02:20:10Z"
+   },
    {
     "id": "q68Sdn9Ji3U",
     "title": "[단박에 속보] 튀르키예, 러시아제 S-400 국외 반출 공식 발표…F-35 재도입 길 열리나 #shorts",
@@ -60,11 +65,6 @@
     "id": "MuMSr9Are1I",
     "title": "손석구 '푸른길' 글로벌 1위…박보영과 '너와 함께라면' 촬영 중 #shorts",
     "at": "2026-12-26T06:20:02Z"
-   },
-   {
-    "id": "_ERyaNpSZdQ",
-    "title": "송강, 환갑 킬러가 20대로…웹툰 원작 '킬러 배드로' 주인공 #shorts",
-    "at": "2026-12-26T04:20:07Z"
    }
   ]
  },
