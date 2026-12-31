@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T15:47:02Z",
- "generated_kst": "2027-01-01 00:47 KST",
+ "generated_at": "2026-12-31T16:48:06Z",
+ "generated_kst": "2027-01-01 01:48 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "G_wi2oTWbDM",
+    "title": "Lim Young-woong: Ten Years, Two Trophies — 2026 TMA and One Million in the Seats (4K)",
+    "at": "2026-12-31T16:30:19Z"
+   },
+   {
     "id": "uFAw9JuxzHM",
     "title": "The Logo Cost $35 — Nike's Swoosh, 1971 (4K)",
     "at": "2026-12-31T14:30:03Z"
@@ -126,11 +131,6 @@
     "id": "FEI22kM-OzI",
     "title": "Navy EOD: The Robot Goes In First — Explosive Ordnance Disposal Group One (4K)",
     "at": "2026-12-30T01:30:38Z"
-   },
-   {
-    "id": "A_kIar8KjNY",
-    "title": "Voyager 1 — One Light-Day: The Farthest Machine Ever Built",
-    "at": "2026-12-30T00:30:08Z"
    }
   ]
  },
