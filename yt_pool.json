@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T01:00:00Z",
- "generated_kst": "2027-01-01 10:00 KST",
+ "generated_at": "2027-01-01T02:04:57Z",
+ "generated_kst": "2027-01-01 11:04 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "HGmSMwGtD4c",
+    "title": "Behind the Rotor Blades: Inside a CH-47 Chinook — 4,733 HP Each (4K)",
+    "at": "2027-01-01T01:30:17Z"
+   },
+   {
     "id": "uYHYxnQK_Gg",
     "title": "Apollo 13 — 87 Hours: How a Failed Moon Mission Came Home",
     "at": "2027-01-01T00:30:16Z"
@@ -126,11 +131,6 @@
     "id": "q1yM8-mcFlM",
     "title": "Stolen Ferrari at 100+ MPH: Hidden Under Tarps in a Florida Backyard — Bodycam (4K)",
     "at": "2026-12-30T12:30:03Z"
-   },
-   {
-    "id": "FB43Druky7k",
-    "title": "Kim Jiwon: Doctor X's Kye Su-jeong — 19.5% and an SBS Grand Prize Nomination (4K)",
-    "at": "2026-12-30T09:30:16Z"
    }
   ]
  },
@@ -138,6 +138,16 @@
   "label": "CGN",
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
+   {
+    "id": "IUnRdaLZ5JY",
+    "title": "France Shuts ID Portal After Data Breach, Sites Offline 3 Days | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T01:34:40Z"
+   },
+   {
+    "id": "tJeJs8WEqzE",
+    "title": "10-Year Yield Jumps to 5.19% on Iran Strike Report, Copper Tariff | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T01:33:48Z"
+   },
    {
     "id": "cUUaO682GVY",
     "title": "BREAKING: Türkiye Says Russian S-400 Systems Have Left the Country, Opening F-35 Path #shorts",
@@ -187,16 +197,6 @@
     "id": "E-bfaTWtPGw",
     "title": "Turkiye's S-400 Exit — Can It Win Back the F-35? | CGN Special Report",
     "at": "2026-12-25T09:00:41Z"
-   },
-   {
-    "id": "Cb-APdCdZQc",
-    "title": "Turkiye Begins Relinquishing Russian S-400s in Bid for F-35s | CGN #shorts",
-    "at": "2026-12-24T12:00:15Z"
-   },
-   {
-    "id": "cWsdhlwNNcE",
-    "title": "Ukraine-Russia 48-Hour Christmas Ceasefire — Is This the Start of Peace? | CGN Special Report",
-    "at": "2026-12-24T08:09:27Z"
    }
   ]
  }
