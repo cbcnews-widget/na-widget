@@ -1,11 +1,26 @@
 {
- "generated_at": "2027-01-01T02:54:02Z",
- "generated_kst": "2027-01-01 11:54 KST",
+ "generated_at": "2027-01-01T08:51:02Z",
+ "generated_kst": "2027-01-01 17:51 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "Nt2ZeY7lyRE",
+    "title": "2천만 원짜리 에르메스 버킨, 원래는 비행기 '멀미 봉투'에서 태어났다 | 이 브랜드의 비밀 EP.07",
+    "at": "2027-01-01T07:30:40Z"
+   },
+   {
+    "id": "V-LWAjSDh5I",
+    "title": "자동차를 세상에 알린 건, 남편 몰래 떠난 아내였다 | 이 브랜드의 비밀 EP.06 (메르세데스-벤츠·1888)",
+    "at": "2027-01-01T05:30:11Z"
+   },
+   {
+    "id": "36KSFLOTSKI",
+    "title": "[속보] 김정은 '탄도탄 요격' 성공 주장…\"관건적 돌파구\" · 실제 성공은 미확인 #Shorts",
+    "at": "2027-01-01T03:07:14Z"
+   },
    {
     "id": "wYleJe_CoLg",
     "title": "문상민, KBS 연기대상 3년 연속 MC→우수상 2관왕…'은애하는 도적님아' #shorts",
@@ -50,21 +65,6 @@
     "id": "j2y384TthhU",
     "title": "오늘 밤 SBS 연기대상…김지원·임지연·소지섭·장나라, 대상 4인 전쟁 #shorts",
     "at": "2026-12-31T02:20:10Z"
-   },
-   {
-    "id": "q68Sdn9Ji3U",
-    "title": "[단박에 속보] 튀르키예, 러시아제 S-400 국외 반출 공식 발표…F-35 재도입 길 열리나 #shorts",
-    "at": "2026-12-30T09:05:04Z"
-   },
-   {
-    "id": "7-PUv6eEq5c",
-    "title": "[단박에 속보] 새해 휴전 앞두고 러시아, 키이우 탄도미사일·드론 공습…최소 1명 사망 #shorts",
-    "at": "2026-12-30T02:53:42Z"
-   },
-   {
-    "id": "EK1Z3cOMoGE",
-    "title": "[단박에 속보] 과기정통부, 오늘 오후 클라우드 업계 긴급 소집…AI 공격 대응 보안점검 #shorts",
-    "at": "2026-12-29T03:10:32Z"
    }
   ]
  },
@@ -139,6 +139,16 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "QizZGGyubJs",
+    "title": "Kim Jong Un Claims Ballistic Missile Intercept Success | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T03:10:26Z"
+   },
+   {
+    "id": "c7YZcwdD3wg",
+    "title": "Trump Raises Canada Auto Tariffs to 35% from 25% | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T03:06:26Z"
+   },
+   {
     "id": "IUnRdaLZ5JY",
     "title": "France Shuts ID Portal After Data Breach, Sites Offline 3 Days | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-01T01:34:40Z"
@@ -187,16 +197,6 @@
     "id": "CNqMF0tOkQo",
     "title": "Israel Strikes Hezbollah's Military Chief Near Beirut | CGN #shorts",
     "at": "2026-12-27T01:39:04Z"
-   },
-   {
-    "id": "zLMppJOd01c",
-    "title": "One Shot: Carrier Strike Group vs Nuclear Submarine — The One-Shot Rule | CGN Global Deep Dive",
-    "at": "2026-12-26T09:00:30Z"
-   },
-   {
-    "id": "E-bfaTWtPGw",
-    "title": "Turkiye's S-400 Exit — Can It Win Back the F-35? | CGN Special Report",
-    "at": "2026-12-25T09:00:41Z"
    }
   ]
  }
