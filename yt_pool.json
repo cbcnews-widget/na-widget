@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T23:35:33Z",
- "generated_kst": "2027-01-01 08:35 KST",
+ "generated_at": "2027-01-01T01:00:00Z",
+ "generated_kst": "2027-01-01 10:00 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "uYHYxnQK_Gg",
+    "title": "Apollo 13 — 87 Hours: How a Failed Moon Mission Came Home",
+    "at": "2027-01-01T00:30:16Z"
+   },
+   {
     "id": "G_wi2oTWbDM",
     "title": "Lim Young-woong: Ten Years, Two Trophies — 2026 TMA and One Million in the Seats (4K)",
     "at": "2026-12-31T16:30:19Z"
@@ -126,11 +131,6 @@
     "id": "FB43Druky7k",
     "title": "Kim Jiwon: Doctor X's Kye Su-jeong — 19.5% and an SBS Grand Prize Nomination (4K)",
     "at": "2026-12-30T09:30:16Z"
-   },
-   {
-    "id": "FEI22kM-OzI",
-    "title": "Navy EOD: The Robot Goes In First — Explosive Ordnance Disposal Group One (4K)",
-    "at": "2026-12-30T01:30:38Z"
    }
   ]
  },
