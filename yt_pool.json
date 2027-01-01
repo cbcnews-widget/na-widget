@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T13:55:29Z",
- "generated_kst": "2027-01-01 22:55 KST",
+ "generated_at": "2027-01-01T14:50:02Z",
+ "generated_kst": "2027-01-01 23:50 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "6Se8bshVa4s",
+    "title": "Lamborghini Was Built by a Tractor Factory — The 10-Lira Clutch, 1963 (4K)",
+    "at": "2027-01-01T14:30:13Z"
+   },
+   {
     "id": "aHG1t2ROD80",
     "title": "Ferrari's Prancing Horse Was Never Ferrari's — A WWI Pilot's Wing Emblem, 1923 (4K)",
     "at": "2027-01-01T13:30:23Z"
@@ -126,11 +131,6 @@
     "id": "szJwqfH0Cq4",
     "title": "Lim Jiyeon: One Body, Two Souls — 'My Royal Nemesis' and the SBS Grand Prize (4K)",
     "at": "2026-12-30T16:30:28Z"
-   },
-   {
-    "id": "5I0mNF9GHHI",
-    "title": "The Wristwatch Was Born for a Pilot — Cartier's Santos, 1904 (4K)",
-    "at": "2026-12-30T14:30:08Z"
    }
   ]
  },
