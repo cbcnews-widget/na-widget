@@ -1,11 +1,16 @@
 {
- "generated_at": "2027-01-01T18:45:05Z",
- "generated_kst": "2027-01-02 03:45 KST",
+ "generated_at": "2027-01-01T19:44:00Z",
+ "generated_kst": "2027-01-02 04:44 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "R2IVPzMUSM8",
+    "title": "[속보] 트럼프 '중국차 금지법'(CVSA) 서명… 中 \"강력한 보복 조치\" 예고 · 최소 15년 금지 #Shorts",
+    "at": "2027-01-01T19:13:33Z"
+   },
    {
     "id": "Q6qreTNtZAQ",
     "title": "지금은? 문상민 1위 | 1/1 단박에 베스트 10 몰아보기",
@@ -60,11 +65,6 @@
     "id": "C3N1z_KE3g4",
     "title": "구찌를 만든 건, 런던 호텔의 짐꾼이었다 | 이 브랜드의 비밀 EP.14 (구찌·1921)",
     "at": "2026-12-31T05:30:24Z"
-   },
-   {
-    "id": "itXIUH2TJoE",
-    "title": "연준 \"금리 더 올린다\"…의사록에 '0.5%p 인상' 언급도 #shorts",
-    "at": "2026-12-31T03:30:10Z"
    }
   ]
  },
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "RbHA0eM7NRc",
+    "title": "China Vows 'Strong Retaliation' After Trump Signs Connected Vehicle Ban | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T19:14:26Z"
+   },
+   {
     "id": "QizZGGyubJs",
     "title": "Kim Jong Un Claims Ballistic Missile Intercept Success | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-01T03:10:26Z"
@@ -192,11 +197,6 @@
     "id": "P2J9419mBF0",
     "title": "BREAKING: Trump Says U.S. Strike Destroyed Cuba Drone & Missile Sites in Havana #shorts",
     "at": "2026-12-28T08:15:06Z"
-   },
-   {
-    "id": "CNqMF0tOkQo",
-    "title": "Israel Strikes Hezbollah's Military Chief Near Beirut | CGN #shorts",
-    "at": "2026-12-27T01:39:04Z"
    }
   ]
  }
