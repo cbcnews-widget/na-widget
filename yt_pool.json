@@ -1,11 +1,16 @@
 {
- "generated_at": "2027-01-01T09:49:48Z",
- "generated_kst": "2027-01-01 18:49 KST",
+ "generated_at": "2027-01-01T10:46:49Z",
+ "generated_kst": "2027-01-01 19:46 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "bJhqhkYMzfY",
+    "title": "아폴로 13호 — \"휴스턴, 문제가 생겼다\" 87시간의 기적 | 보이지 않던 세상",
+    "at": "2027-01-01T10:00:24Z"
+   },
    {
     "id": "Nt2ZeY7lyRE",
     "title": "2천만 원짜리 에르메스 버킨, 원래는 비행기 '멀미 봉투'에서 태어났다 | 이 브랜드의 비밀 EP.07",
@@ -60,11 +65,6 @@
     "id": "fRB_DfCM5k8",
     "title": "[단박에 속보] 트럼프 '포큐파인법' 서명…대만 무기 판매 의회 심사 30→15일 #shorts",
     "at": "2026-12-31T03:20:32Z"
-   },
-   {
-    "id": "j2y384TthhU",
-    "title": "오늘 밤 SBS 연기대상…김지원·임지연·소지섭·장나라, 대상 4인 전쟁 #shorts",
-    "at": "2026-12-31T02:20:10Z"
    }
   ]
  },
