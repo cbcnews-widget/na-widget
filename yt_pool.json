@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T11:32:27Z",
- "generated_kst": "2027-01-02 20:32 KST",
+ "generated_at": "2027-01-02T12:44:56Z",
+ "generated_kst": "2027-01-02 21:44 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "OBtX1uyQ_yo",
+    "title": "Wrong Way on I-95: A White Honda Goes Airborne, Then a PIT Maneuver — Florida Trooper Dashcam (4K)",
+    "at": "2027-01-02T12:30:39Z"
+   },
+   {
     "id": "6Se8bshVa4s",
     "title": "Lamborghini Was Built by a Tractor Factory — The 10-Lira Clutch, 1963 (4K)",
     "at": "2027-01-01T14:30:13Z"
@@ -126,11 +131,6 @@
     "id": "A9k-N9Th2AU",
     "title": "Hubble — 35 Years: The Broken Mirror That Redrew the Universe",
     "at": "2026-12-31T00:30:04Z"
-   },
-   {
-    "id": "szJwqfH0Cq4",
-    "title": "Lim Jiyeon: One Body, Two Souls — 'My Royal Nemesis' and the SBS Grand Prize (4K)",
-    "at": "2026-12-30T16:30:28Z"
    }
   ]
  },
