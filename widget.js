@@ -1,5 +1,6 @@
 /* CBC뉴스 · 네티즌 어워즈 위젯 (정적 스크립트 · <script src="https://cbcnews-widget.github.io/na-widget/widget.js"></script> 한 줄)
  * /survey/ 상단 TV + 전광판 + 시상대 + 하단 통합 + 모바일 🧭 시트 — 전체 try/catch 샌드박스 · 개인정보 수집 0 · 외부 서버 전송 0.
+ * v5.8.12 (2027-01-02) 폭죽 직후 '지금 1표' 연결 — 투표 완료 팝업(폭죽 직후)에 초박빙 접전 바로가기 1줄 추가 · 남자연기상 박보검·이준기·로몬 1표 차(SV27), SV27에서는 다음 초박빙 네오스타상 김중연·진욱(SV221) · 목록·투표·집계 무변경.
  * v5.8.11 (2027-01-01) ① 상단 ON AIR TV CH3 별밤책방 완전 삭제 — CH1·CH2 2채널 순환 ② CH1 스타 매거진 문구 최신화(영상 ID T4Wq-xSvbvg 유지) — 2026.12 결산 · STAR MAGAZINE — 2027년 1월 투표 진행중 ③ 부문 퀵메뉴(pillbar) 링크 sc_ym 구월 하드코딩 2곳 → 동적 월(주소 sc_ym → 현재 KST 월 → 202701) · na563YM()·na58YM() fallback 구월값 → 202701 · diag ver v5.8.11.
  * v5.8.10 (2026-12-27) ① PC 균형 레이아웃 — 넓은 화면(≥1700px)에서 메인 덩어리 max-width 1140→최대 1360 중앙 정렬 + 우측 60 대칭 여백 + 내부 6블록 확장 ② PC 중앙 정렬 가드 na510Fit — 부모 여백·광고 영향으로 좌우 어긋나면 보이는 중심을 뷰포트 정중앙으로 보정(정상이면 0px · 무동작) ③ 하단 푸터 안전 여백 #awards-footer padding-bottom(PC 120 · 모바일 170+safe) — 하단 앵커 광고가 푸터를 가리지 않게 ④ 완료 월(마감) 라벨 — 호스트 .state 가 완료이거나 sc_ym 이 현재 월보다 이전이면 ① 26.08 ◆ ● LIVE→● 마감 ② ● LIVE→● 마감 · 남은시간→투표 마감/최종 확정 결과 · 집계 중→최종 집계 ③ LIVE PODIUM→FINAL PODIUM · 실시간 득표 기준→최종 확정 득표 기준(진행 월 26.12 는 100% 그대로) · diag ver v5.8.10.
  * v5.8.9 (2026-12-26) ① 어워즈 한눈에 2탭 — 많이 본 뉴스 제거 · 팬레터 기본 1차 · 생일·스케줄 2번째 ② 모바일 다음 부문 투표하러 가기 50px 슬림 1줄 도킹 바 상시 고정(16초 자동 숨김 폐지 · ✕ 닫기 전까지 · ↑ 버튼과 겹침 0) ③ CBC 3채널 화보 최신작 자동 갱신 — EP.01 1번 칸 고정 해제 · 채널별 최신 3편 매시 로테이션 · GitHub Actions yt_pool.json fetch(실패 시 내장 스냅샷 폴백) ④ 24시간 24부문 정각 시계 — 같은 시각 재진입 가드(prev===stamp) 버그 수정(그동안 호스트 기본 네오스타상으로 떨어짐) · diag ver v5.8.9.
@@ -2587,6 +2588,21 @@
           ss.innerHTML='<span class="na587-p2">'+(nm587?esc587(nm587)+'님께 소중한 한 표가 전달되어 있어요':'이미 소중한 한 표가 전달되어 있어요')+'</span><b class="na587-next">다음 투표는 '+esc587(next587)+' 이후</b>';
         }
       }
+      /* v5.8.12 (2027-01-02) 폭죽 직후 '지금 1표' 연결 — 초박빙 접전 바로가기 1줄 (남자연기상 박보검·이준기·로몬 → SV27 · SV27에서는 다음 초박빙 SV221) */
+      try{
+        var pk=box.querySelector('.na512-pick');
+        if(!pk){
+          pk=document.createElement('div'); pk.className='na512-pick';
+          var bb512=box.querySelector('.na53-vp-b');
+          if(bb512&&bb512.parentNode){ bb512.parentNode.insertBefore(pk,bb512); }
+          else{ var bx512=box.querySelector('.na53-vp-box'); if(bx512){ bx512.appendChild(pk); } }
+        }
+        var curC512=na532CurCode();
+        var pkHref512='https://www.cbci.co.kr/survey/?sc_ym=202701&sc_category=SV27';
+        var pkTxt512='🔥 지금 1표! 남자연기상 박보검·이준기·로몬 1표 차 접전';
+        if(curC512==='SV27'){ pkHref512='https://www.cbci.co.kr/survey/?sc_ym=202701&sc_category=SV221'; pkTxt512='🔥 지금 1표! 네오스타상 김중연 vs 진욱 초박빙 접전'; }
+        pk.innerHTML='<a href="'+pkHref512+'" style="display:block;margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:#1d1a12;border:1px solid #c9a24a;color:#ffe7a8;font-weight:800;font-size:13.5px;line-height:1.42;text-decoration:none;text-align:center;letter-spacing:-.2px">'+pkTxt512+' ▶ 지금 1표 찍기</a>';
+      }catch(ePK512){}
       box.setAttribute('data-kind', kind);
       box.setAttribute('aria-hidden','false');
       box.classList.add('is-on');
@@ -3408,7 +3424,7 @@
     return false;
   }
   function na561Diag(){
-    var out={ver:'v5.8.11', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
+    var out={ver:'v5.8.12', code:'', ls:null, last:null, lock:null, mypick:0, done:0, p5btns:0};
     try{ out.code=String(na52CurCode()||''); }catch(e){}
     try{ out.ls=localStorage.getItem(NA53_PICK_LS); }catch(e){}
     try{ var l=na561LastGet(); out.last=l?JSON.stringify(l):null; }catch(e){}
@@ -3821,12 +3837,12 @@
       var el=document.getElementById('na563-month');
       var yt=document.getElementById('na58-yt');
       var cards=yt?yt.querySelectorAll('.ny-card').length:0;
-      return {ver:'v5.8.11', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
+      return {ver:'v5.8.12', month:el?el.textContent:null, sum:NA58_ST.cache?NA58_ST.cache.sum:null,
         plate:!!plate, plateBorder:pcs?(pcs.borderTopWidth+' '+pcs.borderTopColor):null, plateRadius:pcs?pcs.borderRadius:null,
         plateShadow:pcs?pcs.boxShadow:null, plateBg:pcs?pcs.backgroundColor:null,
         yt:!!yt, ytCards:cards, ytHour:yt?yt.getAttribute('data-h'):null, ytData:window.__na58Yt||null,
         vip:window.__na58Vip||null};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
 
   /* ===== v5.8.1 (2026-12-25) 모바일 위계 확대 · 안내문 2줄 · 토스트 하단 이동 =====
@@ -3835,7 +3851,7 @@
         2줄: (투표는 60초 이내 집계 반영)
      ② CSS581 — 모바일(≤640) 타이틀 +38~40% · 3칸 카운터 +20% & 간격 · 토스트 하단 슬림 카드
      ③ na53NotePlace(≤640) — 화면 하단 슬림 카드 (부문이동 FAB 86+34 위 · 고정광고 회피) → 상단 26.12 가림 0px */
-  var NA581_ST={notice:false, ver:'v5.8.11'};
+  var NA581_ST={notice:false, ver:'v5.8.12'};
 
   function na581Notice(){
     try{
@@ -3861,12 +3877,12 @@
       var nr=null, nb=null;
       if(note){ var r=note.getBoundingClientRect(); nr=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]; nb=getComputedStyle(note).bottom; }
       var ncs=nt?getComputedStyle(nt):null;
-      return {ver:'v5.8.11', noticeMarked: nt?nt.getAttribute('data-na581'):null,
+      return {ver:'v5.8.12', noticeMarked: nt?nt.getAttribute('data-na581'):null,
         noticeText: nt?(nt.innerText||'').replace(/\s+/g,' ').trim():null,
         noticeLines: (nt&&ncs)?Math.round((nt.getBoundingClientRect().height-parseFloat(ncs.paddingTop))/parseFloat(ncs.lineHeight)):null,
         noticeFs: ncs?ncs.fontSize:null,
         noteShown: note?note.classList.contains('is-show'):false, noteRect:nr, noteBottom:nb};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
 
   /* ===== v5.8.2 (2026-12-25) 모바일 맨 위 🧭 부문 이동 FAB 숨김 =====
@@ -3944,10 +3960,10 @@
     try{
       var fab=document.getElementById('na52-fab');
       var fcs=fab?getComputedStyle(fab):null;
-      return {ver:'v5.8.11', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
+      return {ver:'v5.8.12', topY:NA582_TOPY, guardY:NA582_GUARDY, y:NA582_ST.y, hide:NA582_ST.hide,
         bodyTop:document.body.classList.contains('na582-fabtop'),
         fab: fab?{disp:fcs.display, op:fcs.opacity, vis:fcs.visibility, pe:fcs.pointerEvents, tr:fcs.transform, docked:fab.classList.contains('na56-docked')}:null};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
 
   /* ===== v5.8.6 (2026-12-26) ④ 투표 연타 중복 POST 잠금 + 구조 버그 2건 =====
@@ -4026,10 +4042,10 @@
   window.__na586Diag=function(){
     try{
       var root=document.getElementById('p5-root');
-      return {ver:'v5.8.11', busy:NA586_ST.busy, busyAns:NA586_ST.ans, busyAttr:!!(root&&root.getAttribute('data-na586-busy')),
+      return {ver:'v5.8.12', busy:NA586_ST.busy, busyAns:NA586_ST.ans, busyAttr:!!(root&&root.getAttribute('data-na586-busy')),
         done:NA586_ST.done, endReason:NA586_ST.endReason, divGone:NA586_ST.divGone, dupDrop:(window.__na586DupDrop||0),
         goneEls:document.querySelectorAll('[data-na586-gone="1"]').length, yt:!!document.getElementById('na58-yt')};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
 
   /* ===== v5.8.8 (2026-12-26) 무음 맥시멈 축하 효과 — 전 순위 100% 동일 5종 풀세트 · window.naCelebrateFX(targetEl, opts) =====
@@ -4522,14 +4538,14 @@
       var on=document.querySelector('#na-bot-v1 .nb-tab.is-on'), pane=document.querySelector('#na-bot-v1 .nb-pane.is-on');
       var bar=document.getElementById('na52-bar'), br=null;
       if(bar){ var r=bar.getBoundingClientRect(); br=[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]; }
-      return {ver:'v5.8.11', tabs:a, tabOn:on?on.getAttribute('data-pane'):null, paneOn:pane?pane.getAttribute('data-pane'):null,
+      return {ver:'v5.8.12', tabs:a, tabOn:on?on.getAttribute('data-pane'):null, paneOn:pane?pane.getAttribute('data-pane'):null,
         newsTabs:document.querySelectorAll('#na-bot-v1 .nb-tab[data-pane="news"]').length,
         newsPane:document.querySelectorAll('#na-bot-v1 .nb-pane[data-pane="news"]').length,
         yt:{src:yt?yt.getAttribute('data-src'):null, hour:yt?yt.getAttribute('data-h'):null, ids:window.__na58Yt||null,
           live:NA589_ST.live, at:NA589_ST.at, n:NA589_ST.n, err:NA589_ST.err},
         bar:{h:br?br[3]:0, r:br, cls:bar?String(bar.className):null, slim:na589Slim(),
           closed:!!(bar&&bar.__na589Closed), seen:!!(bar&&bar.__na589Seen)}};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
   /* ===== v5.8.10 (2026-12-27) PC 중앙 정렬 가드 + 완료 월(마감) 라벨 ===== */
   var NA510_ST={off:0, fix:0, w:0, fin:0};
@@ -4615,7 +4631,7 @@
   window.__na510Diag=function(){
     try{
       var fc=na510Fc(), r=fc?fc.getBoundingClientRect():null, vw=document.documentElement.clientWidth||window.innerWidth||0;
-      return {ver:'v5.8.11', fin:NA510_ST.fin, w:NA510_ST.w, off:NA510_ST.off, fix:NA510_ST.fix, vw:vw,
+      return {ver:'v5.8.12', fin:NA510_ST.fin, w:NA510_ST.w, off:NA510_ST.off, fix:NA510_ST.fix, vw:vw,
         left:r?Math.round(r.left):null, right:r?Math.round(r.right):null,
         footerPad:(function(){ try{ var f=document.getElementById('awards-footer'); return f?getComputedStyle(f).paddingBottom:null; }catch(e0){ return null; } })(),
         labels:{ live:(function(){ var e=document.querySelector('#na51-total .na51-live-t'); return e?String(e.textContent||''):null; })(),
@@ -4624,7 +4640,7 @@
           kick:(function(){ var e=document.querySelector('#p5-root .p5-kicker'); return e?String(e.textContent||'').replace(/\s+/g,' ').trim():null; })(),
           hr:(function(){ var e=document.querySelector('#p5-root .p5-hr'); return e?String(e.textContent||'').replace(/\s+/g,' ').trim():null; })(),
           eyebrowLive:(function(){ try{ var e=document.querySelector('#na563-plate .na563-live'); if(!e){ return null; } return getComputedStyle(e,'::after').content; }catch(e1){ return null; } })() }};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
   function na588Init(){
     try{ na588Hook(); }catch(e0){}
@@ -4645,7 +4661,7 @@
         }catch(e){}
       }
       var stmp=document.querySelector('.na588-stamp');
-      return {ver:'v5.8.11', calls:st.calls, kind:st.kind, n:st.n, haptic:st.haptic, canvas:st.canvas, rings:st.rings, plus:st.plus, stamp:st.stamp,
+      return {ver:'v5.8.12', calls:st.calls, kind:st.kind, n:st.n, haptic:st.haptic, canvas:st.canvas, rings:st.rings, plus:st.plus, stamp:st.stamp,
         last:st.last, canvasInfo:window.__na588CanvasInfo||null,
         canvasEl:!!document.getElementById('na588-fx'), ringsEl:document.querySelectorAll('.na588-ring').length,
         plusEl:document.querySelectorAll('.na588-plus').length, stampEl:!!stmp,
@@ -4653,7 +4669,7 @@
         audioTags:document.querySelectorAll('audio, audio source').length,
         bbs:{tables:st.bc.tables, cols:st.bc.cols, tagged:st.bc.tagged, cells:ds.length, lines2:lines2},
         cheerLS:(function(){ try{ return localStorage.getItem(NA588_LS); }catch(e){ return null; } })()};
-    }catch(e){ return {ver:'v5.8.11'}; }
+    }catch(e){ return {ver:'v5.8.12'}; }
   };
 
   function boot(){try{ if(window.__na532){ window.__na532.boot0=Math.round((window.performance&&performance.now)?performance.now():0); } }catch(e){} try{na532SingerOrder();}catch(e){} try{na55SelectOrder();}catch(e){} try{put();}catch(e){} try{buildNq();}catch(e){} try{logoV47();}catch(e){} try{botV48();}catch(e){} try{cdV49();}catch(e){} try{podV49();}catch(e){} try{expandAllV50();}catch(e){} try{shareV50();}catch(e){} try{initVotedV50();}catch(e){} try{plateV51();}catch(e){} try{sideV52();}catch(e){} try{pillKillV52();}catch(e){} try{plateV52();}catch(e){} try{gameV52();}catch(e){} try{shareMoveV52();}catch(e){} try{hotV52();}catch(e){} try{plateV53();}catch(e){} try{sideAccV531();}catch(e){} try{hookV53();}catch(e){} try{na531AjaxHook();}catch(e){} try{na532AlertHook();}catch(e){} try{footerV53();}catch(e){} try{noteV53();}catch(e){} try{fabV53();}catch(e){} try{na55FanHook();}catch(e){} try{na55FanArrive();}catch(e){} try{na55B2tGuard();}catch(e){} try{syncVotedV50();}catch(e){} try{na532Done();}catch(e){} try{na58Pre();}catch(e){} try{na563Head();}catch(e){} try{na56BbsInit();}catch(e){} try{na58After();}catch(e){} try{na581After();}catch(e){} try{na582After();}catch(e){} try{na586After();}catch(e){} try{na588Init();}catch(e){} try{na510After();}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},260);}catch(e){} try{setTimeout(function(){try{syncVotedV50();}catch(e){}},900);}catch(e){}}
