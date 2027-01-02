@@ -1,11 +1,16 @@
 {
- "generated_at": "2027-01-02T17:31:52Z",
- "generated_kst": "2027-01-03 02:31 KST",
+ "generated_at": "2027-01-02T18:41:43Z",
+ "generated_kst": "2027-01-03 03:41 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "d9EIE3JX3M0",
+    "title": "[속보] 美 합참의장 “우주·사이버 작전 개시”…이란 통신망 교란·5영역 합동작전 #Shorts",
+    "at": "2027-01-02T18:10:40Z"
+   },
    {
     "id": "FND5Cywbagw",
     "title": "[속보] 백악관, 이란 기밀 문건 공개…\"수주 내 화학미사일 무장\" 평가 #Shorts",
@@ -60,11 +65,6 @@
     "id": "ZcK24R5zu6I",
     "title": "[단박에 속보] 트럼프, 정제동 수입에 15% 관세…2027년 1월 1일 0시 1분 EST 발효 예정, 2028년엔 30% #shorts",
     "at": "2026-12-31T19:25:56Z"
-   },
-   {
-    "id": "ZUp0nUHwFk4",
-    "title": "그날이 오면 — 심훈, 1930 | 별밤 책방 감성 B컷 ③ · DJ 정윤슬",
-    "at": "2026-12-31T12:30:24Z"
    }
   ]
  },
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "YPb325TovEA",
+    "title": "Iran Retaliation Widens to 8+ Countries: 12 Dead in Saudi, 3 in Kuwait | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T18:10:35Z"
+   },
+   {
     "id": "l3PLStg1Io4",
     "title": "5 Drone Strikes on US Embassy in Baghdad; Erbil, Riyadh, Doha, Bahrain | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-02T15:30:15Z"
@@ -192,11 +197,6 @@
     "id": "IUnRdaLZ5JY",
     "title": "France Shuts ID Portal After Data Breach, Sites Offline 3 Days | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-01T01:34:40Z"
-   },
-   {
-    "id": "tJeJs8WEqzE",
-    "title": "10-Year Yield Jumps to 5.19% on Iran Strike Report, Copper Tariff | CBC GLOBAL NEWS 4K #Shorts",
-    "at": "2027-01-01T01:33:48Z"
    }
   ]
  }
