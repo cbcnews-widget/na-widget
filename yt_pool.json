@@ -1,11 +1,16 @@
 {
- "generated_at": "2027-01-01T23:34:27Z",
- "generated_kst": "2027-01-02 08:34 KST",
+ "generated_at": "2027-01-02T00:55:12Z",
+ "generated_kst": "2027-01-02 09:55 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
   "channelId": "UCjkoqtVO-bu-OKBAJSMG5Ow",
   "items": [
+   {
+    "id": "G3a4lJp04fc",
+    "title": "[단박에 속보] 미국·이스라엘, 이란 대규모 공습…테헤란·마슈하드 폭발·IDF \"미사일 식별\" #shorts",
+    "at": "2027-01-01T23:48:16Z"
+   },
    {
     "id": "R2IVPzMUSM8",
     "title": "[속보] 트럼프 '중국차 금지법'(CVSA) 서명… 中 \"강력한 보복 조치\" 예고 · 최소 15년 금지 #Shorts",
@@ -60,11 +65,6 @@
     "id": "dDfBGow5HG0",
     "title": "레고를 만든 건, 장난감 회사가 아니라 목수의 가구 공방이었다 | 이 브랜드의 비밀 EP.15 (레고·1932)",
     "at": "2026-12-31T07:30:02Z"
-   },
-   {
-    "id": "C3N1z_KE3g4",
-    "title": "구찌를 만든 건, 런던 호텔의 짐꾼이었다 | 이 브랜드의 비밀 EP.14 (구찌·1921)",
-    "at": "2026-12-31T05:30:24Z"
    }
   ]
  },
@@ -139,6 +139,11 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "yfg2RffkgB0",
+    "title": "US, Israel Launch Major Strikes on Iran; IDF Identifies Missiles | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-01T23:49:13Z"
+   },
+   {
     "id": "RbHA0eM7NRc",
     "title": "China Vows 'Strong Retaliation' After Trump Signs Connected Vehicle Ban | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-01T19:14:26Z"
@@ -192,11 +197,6 @@
     "id": "A3Ija75teaA",
     "title": "BREAKING: Singapore Charges Megaspeed Over $162M Nvidia Chip Server Transfer #shorts",
     "at": "2026-12-28T14:49:21Z"
-   },
-   {
-    "id": "P2J9419mBF0",
-    "title": "BREAKING: Trump Says U.S. Strike Destroyed Cuba Drone & Missile Sites in Havana #shorts",
-    "at": "2026-12-28T08:15:06Z"
    }
   ]
  }
