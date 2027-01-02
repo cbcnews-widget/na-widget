@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T10:35:36Z",
- "generated_kst": "2027-01-02 19:35 KST",
+ "generated_at": "2027-01-02T11:32:27Z",
+ "generated_kst": "2027-01-02 20:32 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -139,6 +139,16 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "Bnd7q3ZLwSg",
+    "title": "'Third Energy Shock in 6 Years' Could Tip World Closer to Recession | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T11:17:13Z"
+   },
+   {
+    "id": "vmFpGnbkptc",
+    "title": "UAE Condemns 'Unprovoked' Iran Strikes: Debris Kills 1, Injures 13 | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T10:53:40Z"
+   },
+   {
     "id": "jpWdL6IkhKY",
     "title": "White House Releases Iran Intel: 'Weeks to Arm' a Chemical Missile | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-02T04:55:39Z"
@@ -187,16 +197,6 @@
     "id": "ywFUykdZxTc",
     "title": "BREAKING: Cuba Severs Diplomatic Ties With U.S. After Strike, Expels Diplomats #shorts",
     "at": "2026-12-28T21:04:39Z"
-   },
-   {
-    "id": "cpAvQxn4BlQ",
-    "title": "BREAKING: Putin Admits Russian Kh-101 Missile Violated Finland Airspace #shorts",
-    "at": "2026-12-28T20:58:46Z"
-   },
-   {
-    "id": "NAxyup9a0fA",
-    "title": "BREAKING: UK 'Concerned' Over U.S. Strike on Cuba, Urges Respect for International Law #shorts",
-    "at": "2026-12-28T14:51:31Z"
    }
   ]
  }
