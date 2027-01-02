@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T12:44:56Z",
- "generated_kst": "2027-01-02 21:44 KST",
+ "generated_at": "2027-01-02T13:44:53Z",
+ "generated_kst": "2027-01-02 22:44 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -73,6 +73,11 @@
   "channelId": "UCVej_jGq2J2ZnBJsq-UqX3Q",
   "items": [
    {
+    "id": "M1ilPHoHp7s",
+    "title": "Gucci Was Built by a London Hotel Porter — The Savoy, 1897 (4K)",
+    "at": "2027-01-02T13:30:32Z"
+   },
+   {
     "id": "OBtX1uyQ_yo",
     "title": "Wrong Way on I-95: A White Honda Goes Airborne, Then a PIT Maneuver — Florida Trooper Dashcam (4K)",
     "at": "2027-01-02T12:30:39Z"
@@ -126,11 +131,6 @@
     "id": "fN74sSxPG70",
     "title": "2026 in Hardware: LCAC, USS Idaho, Artemis II, Reaper — DVIDS 4K Year in Review",
     "at": "2026-12-31T01:30:03Z"
-   },
-   {
-    "id": "A9k-N9Th2AU",
-    "title": "Hubble — 35 Years: The Broken Mirror That Redrew the Universe",
-    "at": "2026-12-31T00:30:04Z"
    }
   ]
  },
@@ -138,6 +138,11 @@
   "label": "CGN",
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
+   {
+    "id": "nMvsYTmH198",
+    "title": "Iran Toll: 97 Dead, 389 Injured; Natanz, Fordo Hit in 27 Provinces | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T13:21:35Z"
+   },
    {
     "id": "Bnd7q3ZLwSg",
     "title": "'Third Energy Shock in 6 Years' Could Tip World Closer to Recession | CBC GLOBAL NEWS 4K #Shorts",
@@ -192,11 +197,6 @@
     "id": "odab1PHZ3VU",
     "title": "[Breaking] Russia Strikes Kyiv with Missiles & Drones Hours Before New Year Ceasefire #shorts",
     "at": "2026-12-30T03:02:09Z"
-   },
-   {
-    "id": "ywFUykdZxTc",
-    "title": "BREAKING: Cuba Severs Diplomatic Ties With U.S. After Strike, Expels Diplomats #shorts",
-    "at": "2026-12-28T21:04:39Z"
    }
   ]
  }
