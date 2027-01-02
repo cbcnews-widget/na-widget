@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T14:35:57Z",
- "generated_kst": "2027-01-02 23:35 KST",
+ "generated_at": "2027-01-02T15:34:33Z",
+ "generated_kst": "2027-01-03 00:34 KST",
  "src": "youtube.com/feeds/videos.xml (channel RSS) · GitHub Actions hourly",
  "danbake": {
   "label": "단박 CBC",
@@ -139,6 +139,16 @@
   "channelId": "UCYAYJC0MffwMkzcZEBVE0PQ",
   "items": [
    {
+    "id": "l3PLStg1Io4",
+    "title": "5 Drone Strikes on US Embassy in Baghdad; Erbil, Riyadh, Doha, Bahrain | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T15:30:15Z"
+   },
+   {
+    "id": "GFAXEvUYR7o",
+    "title": "West Bank: 18 Debris Falls in 6 Governorates; 2 Hurt in Silwan | CBC GLOBAL NEWS 4K #Shorts",
+    "at": "2027-01-02T15:21:25Z"
+   },
+   {
     "id": "nMvsYTmH198",
     "title": "Iran Toll: 97 Dead, 389 Injured; Natanz, Fordo Hit in 27 Provinces | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-02T13:21:35Z"
@@ -187,16 +197,6 @@
     "id": "tJeJs8WEqzE",
     "title": "10-Year Yield Jumps to 5.19% on Iran Strike Report, Copper Tariff | CBC GLOBAL NEWS 4K #Shorts",
     "at": "2027-01-01T01:33:48Z"
-   },
-   {
-    "id": "cUUaO682GVY",
-    "title": "BREAKING: Türkiye Says Russian S-400 Systems Have Left the Country, Opening F-35 Path #shorts",
-    "at": "2026-12-30T09:42:52Z"
-   },
-   {
-    "id": "odab1PHZ3VU",
-    "title": "[Breaking] Russia Strikes Kyiv with Missiles & Drones Hours Before New Year Ceasefire #shorts",
-    "at": "2026-12-30T03:02:09Z"
    }
   ]
  }
